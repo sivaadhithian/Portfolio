@@ -199,7 +199,16 @@ export const PROJECTS: readonly ProjectContent[] = [
       { title: "Learning Streaks", description: "Use streaks to encourage learners to return regularly." },
     ],
     techStack: ["Firebase", "ElectronJS", "EmailJS", "HTML", "CSS", "JavaScript"],
-    screenshots: [{ src: "/images/elp/ELP1.png", alt: "Screenshot of the Easy Learning Platform" }],
+     screenshots: [
+        { src: "/images/elp/ELP1.png", alt: "Easy Learning Platform cover" },
+        { src: "/images/elp/elps1.png", alt: "ELP login screen" },
+        { src: "/images/elp/elps2.png", alt: "ELP create account screen" },
+        { src: "/images/elp/elps3.png", alt: "ELP forgot password screen" },
+        { src: "/images/elp/elps4.png", alt: "ELP home page with learning options" },
+        { src: "/images/elp/elps5.png", alt: "ELP challenges page showing topics" },
+        { src: "/images/elp/elps6.png", alt: "ELP progress page with streak and quiz scores" },
+        { src: "/images/elp/elps7.png", alt: "ELP admin panel for adding quiz questions" },
+      ],
     learned: "I gained practice working with Firebase and combining HTML, CSS and JavaScript into a group project. It also gave me experience thinking about how interface choices can make learning feel more engaging.",
   },
 ];
