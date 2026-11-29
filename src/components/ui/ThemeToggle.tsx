@@ -17,7 +17,7 @@ const META_COLOR: Record<Theme, string> = { dark: "#050505", light: "#4a9ae6" };
 
 /**
  * Dark / light switch. Dark = the night-sky site. Light = a blue daytime sky with drifting clouds, colourful
- * widgets and tiny flowers (the stars' counterpart) that carry you to the next page. Clicking pushes one theme off
+ * widgets and coloured dots (the stars' counterpart) that carry you to the next page. Clicking pushes one theme off
  * to the left while the other travels in (see src/lib/theme/switchTheme.ts). Left icon = dark, right icon = light.
  * All of its looks are CSS (see .theme-* in globals.css), so there is no flash on load.
  */

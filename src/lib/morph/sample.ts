@@ -3,11 +3,11 @@
  * a cloud of target points [x, y, r, g, b]. Works on any page without special markup; the page
  * morph (engine.ts) uses it to make stars form the page you are going to.
  */
-import { getPortraitDots, portraitTargets } from "@/lib/portrait/dots";
+import { getPortraitDots, isLowEndDevice, portraitTargets } from "@/lib/portrait/dots";
 
 /**
- * [x, y, r, g, b] and, for flowers only, an optional own colour [fr, fg, fb] and a "big" flag (1 = part
- * of a picture, so a larger flower). Without own colour a flower takes a petal colour.
+ * [x, y, r, g, b] and, for the light theme's coloured dots only, an optional own colour [fr, fg, fb] and a "big" flag (1 = part
+ * of a picture, so a slightly fuller dot). Without own colour a dot takes a palette colour.
  */
 export type Target = [number, number, number, number, number, number?, number?, number?, number?];
 
@@ -163,8 +163,9 @@ export function sampleScene(roots: ReadonlyArray<HTMLElement | null>, W: number,
     }
   }
 
-  // 3) images: brighter areas get more points (like a halftone). Light theme (flowers): the picture's
-  // own colours, evenly spread and sparser, so text and boxes keep enough flowers to stay readable.
+  // 3) images: brighter areas get more points (like a halftone). Light theme (coloured dots): the picture's
+  // own colours, evenly spread; a little sparser than the dark theme's stars (and sparser still on weak computers) so
+  // text and boxes keep enough dots to stay readable and the page stays light to animate.
   c.clearRect(0, 0, W, H);
   for (const img of images) {
     if (!img.complete || !img.naturalWidth) continue;
@@ -182,13 +183,13 @@ export function sampleScene(roots: ReadonlyArray<HTMLElement | null>, W: number,
     const y1 = Math.min(H, Math.ceil(r.bottom));
     const isLogo = (img.currentSrc || img.src).includes("logo-sa"); // the white logo is shown as dark ink in light theme
     if (light && !isLogo) {
-      const step = 5;
+      const step = isLowEndDevice() ? 4 : 3;
       for (let y = y0; y < y1; y += step) {
         for (let x = x0; x < x1; x += step) {
           const jx = Math.min(W - 1, Math.max(0, Math.round(x + (Math.random() - 0.5) * step)));
           const jy = Math.min(H - 1, Math.max(0, Math.round(y + (Math.random() - 0.5) * step)));
           const k = (jy * W + jx) * 4;
-          if (d[k + 3] < 128 || Math.random() > 0.9) continue;
+          if (d[k + 3] < 128 || Math.random() > 0.85) continue;
           targets.push([jx, jy, 255, 255, 255, d[k], d[k + 1], d[k + 2], 1]);
         }
       }
@@ -200,7 +201,7 @@ export function sampleScene(roots: ReadonlyArray<HTMLElement | null>, W: number,
         if (!d[k + 3]) continue;
         const v = d[k];
         if (v > 55 && Math.random() < 0.9 * (v / 255 + 0.4)) {
-          if (light) targets.push([x, y, v, v, Math.min(255, v * 1.03), 11, 37, 69]); // logo: navy flowers
+          if (light) targets.push([x, y, v, v, Math.min(255, v * 1.03), 11, 37, 69]); // logo: navy dots
           else targets.push([x, y, v, v, Math.min(255, v * 1.03)]);
         }
       }

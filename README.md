@@ -76,12 +76,12 @@ The switch at the top of every page toggles `<html data-theme="light">` (remembe
 - **Dark**: the night-sky site (stars, galaxy intro, star page-morph).
 - **Light**: a blue daytime sky with very slowly drifting clouds (`src/components/layout/DaySky.tsx`; the speed is
   `FAR_CLOUDS_SECONDS` / `NEAR_CLOUDS_SECONDS` at the top of that file: seconds per screen-width, bigger = slower).
-- **Flowers instead of stars.** Page changes use many tiny coloured flowers (`style = "flowers"` in `src/lib/morph/engine.ts`;
-  soft petal colours `PETALS`, the tiny sizes `SIZE_SMALL` / `SIZE_BIG` and `MAX_FLOWERS`, and the timings are at the top of that file). Flowers that form a picture
-  (the flower portrait) take its real colours (`src/lib/morph/sample.ts`); flowers that form text and boxes take petal colours.
-  They start small and bloom as they land. The flowers have their own timing (`FLOWER_TIMING`): they all land and hold
-  the formed page for a moment before the real page shows through, so the overlap is exact. While a morph runs, page
-  entrance animations are frozen in place (`[data-reveal]` rule in `globals.css`) so the page is read where it ends up.
+- **Coloured dots instead of white stars.** Page changes in light mode use exactly the same morph as the dark theme (same timing, same
+  particle budget `STARS_FULL` / `STARS_LOW`, same pixel-by-pixel drawing, so it is light enough for old laptops); only the colour differs
+  (`style = "dots"` in `src/lib/morph/engine.ts`). Dots that form a picture (the flower portrait) take its real colours
+  (`src/lib/morph/sample.ts`; `step` there sets how dense the picture is); dots that form text and boxes take the colours in `DOT_COLORS`
+  at the top of the engine. While a morph runs, page entrance animations are frozen in place (`[data-reveal]` rule in `globals.css`) so
+  the page is read where it ends up.
 - **Switching theme (both directions)** is a "flow", like Canva's Flow transition: the old page is pushed out to the left
   while the new one flows in from the right behind it, speeding up then settling, with a sideways motion blur while it
   moves. The page is split into layers that move on their own: the page (`main` + `footer`), the navigation (a little
@@ -93,7 +93,7 @@ The switch at the top of every page toggles `<html data-theme="light">` (remembe
   blur strength is the `[2, 4, 8, 12, 17]` list of filters in `src/app/layout.tsx`. The sky layers are wrapped in
   `.sky-stack` there so they can move separately. Browsers without View Transitions, or reduced motion, just glide the colours.
   While it travels, scenery flies past: clouds when going to light, stars when going to dark, plus a sunrise / dusk glow riding the edge of the sky melt, a sun that rises (to light) or sets (to dark), and a horizon haze (`src/components/layout/ThemeTravel.tsx`; looks in the "Scenery that flies past" block of `globals.css`; it exists only during a switch). Clouds fade out around the portrait with a soft ellipse (the portrait box is measured in `switchTheme.ts`); never cut the portrait silhouette out of them, it shows as a black shadow.
-  Switching also stops any running page morph at once, so flowers or stars can never keep playing in the other theme, and two
+  Switching also stops any running page morph at once, so dots or stars can never keep playing in the other theme, and two
   quick clicks always end on the right theme. The flower photo starts loading as you reach for the switch (`warmFlowerPortrait`).
   The galaxy intro is skipped in light mode.
 - **Flower portrait edge.** `public/portrait-flowers.webp` is snapped to the clean outline of `portrait.webp` (no bumps, a smooth

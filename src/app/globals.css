@@ -226,14 +226,6 @@ html[data-theme="light"] .theme-sun { color: var(--color-black); }
   }
 }
 
-/* ---------- Page morph, light theme: the old page fades while the flowers lift off ---------- */
-html[data-morph="fade"] main,
-html[data-morph="fade"] footer {
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  pointer-events: none;
-}
-
 /* ---------- Light theme: colourful flower widgets ----------
    Cards, chips, icons, buttons and numbers pick up petal colours (pink, orange, gold, violet, rose, magenta),
    each tile/chip in its own colour, and tiles get a small flower in the corner. The hooks are the .flower-*

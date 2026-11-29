@@ -61,7 +61,7 @@ type ViewTransitionDocument = { startViewTransition?: (update: () => void | Prom
 export async function switchTheme(next: Theme) {
   const html = document.documentElement;
   heading = next;
-  // stop any page morph (flowers / stars) first: it must not keep playing in the other theme
+  // stop any page morph (coloured dots / stars) first: it must not keep playing in the other theme
   window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
 
   const doc = document as unknown as ViewTransitionDocument;

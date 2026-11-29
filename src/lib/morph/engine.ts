@@ -3,15 +3,16 @@
  * neighbourhoods, left to right, with a touch of randomness) into the next page. There is NO galaxy
  * in between: the galaxy is only the very first intro. All timings are here.
  *
- * Same logic in both themes; only the look differs: "stars" are the white-grey dots of the dark
- * theme, "flowers" are many tiny coloured flowers for the light theme. Flowers take their colour from
- * the picture they form (the flower portrait keeps its real colours) or, for text and boxes, from
- * PETALS below. They start small and bloom to full size as they land.
+ * Same logic, timing and drawing in both themes; only the colour differs: "stars" are the white-grey
+ * dots of the dark theme, "dots" are the same 1px particles in different colours for the light theme.
+ * Dots take their colour from the picture they form (the flower portrait keeps its real colours) or,
+ * for text and boxes, from DOT_COLORS below. Both are written pixel by pixel into one image buffer
+ * (no per-particle drawing), which keeps it smooth on old laptops.
  */
 import { isLowEndDevice } from "@/lib/portrait/dots";
 import type { Target } from "./sample";
 
-export type MorphStyle = "stars" | "flowers";
+export type MorphStyle = "stars" | "dots";
 
 /** Seconds (time starts at the click). The old page loosens for at least this long. */
 const MIN_DISMANTLE = 0.8;
@@ -26,28 +27,23 @@ const REVEAL_AT = 1.9;
 const FADE_START = 2.5;
 const FADE_LEN = 0.9;
 
-/**
- * Timing of the two looks. The stars' timing is the original one. Flowers get their own: every flower must
- * have LANDED before the real page starts to show through (latest landing = spread + flightMin + flightVar),
- * otherwise flowers are still flying onto text that is already visible and the overlap looks off.
- */
-const STAR_TIMING = { spread: SPREAD, flightMin: FLIGHT_MIN, flightVar: FLIGHT_VAR, revealAt: REVEAL_AT, fadeStart: FADE_START };
-const FLOWER_TIMING = { spread: 0.7, flightMin: 1.2, flightVar: 0.4, revealAt: 2.35, fadeStart: 2.95 };
+/** Timing: the same in both themes. */
+const T = { spread: SPREAD, flightMin: FLIGHT_MIN, flightVar: FLIGHT_VAR, revealAt: REVEAL_AT, fadeStart: FADE_START };
 
-/** Petal colours for flowers that form text and boxes (light theme) [r, g, b]. Soft, slightly dusty tones, not neon. */
-const PETALS: ReadonlyArray<readonly [number, number, number]> = [
-  [214, 122, 142], // dusty rose
-  [226, 150, 116], // peach
-  [224, 190, 108], // soft gold
-  [152, 132, 204], // lavender
-  [190, 116, 164], // mauve
-  [220, 128, 112], // soft coral
-  [238, 214, 168], // cream
-  [176, 150, 210], // lilac
+/**
+ * Colours of the dots in the light theme [r, g, b]. Deep, saturated tones: a single 1px dot has to stay visible on the
+ * bright blue sky (soft pastels disappear there). Dots that form a picture (the flower portrait) take its real colours.
+ */
+const DOT_COLORS: ReadonlyArray<readonly [number, number, number]> = [
+  [200, 40, 110], // raspberry
+  [232, 98, 40], // orange
+  [112, 64, 200], // violet
+  [214, 60, 160], // magenta
+  [226, 152, 20], // amber
+  [24, 140, 120], // teal
+  [220, 60, 70], // coral red
+  [70, 80, 200], // indigo
 ];
-/** Flower size in px: tiny for text and boxes (so they match the letters), a bit larger for pictures (the portrait). */
-const SIZE_SMALL = 3;
-const SIZE_BIG = 5;
 /**
  * How many stars (particles) carry a page in the dark theme: one per `px` screen pixels, at most `cap`. The portrait alone
  * is up to about 107,900 dots, more than the cap below, so the morph carries an evenly thinned copy of it plus the text; phones and weak computers keep the lighter
@@ -55,9 +51,6 @@ const SIZE_BIG = 5;
  */
 const STARS_FULL = { cap: 70000, px: 26 };
 const STARS_LOW = { cap: 34000, px: 36 };
-
-/** At most this many flowers (each is a sprite, much heavier than a 1px star). */
-const MAX_FLOWERS = 20000;
 
 export interface MorphHooks {
   onReveal: () => void;
@@ -78,8 +71,8 @@ interface P {
   big: boolean;
   fx: number; fy: number; tx: number; ty: number; tc: number; hasT: boolean; // flight to the new page
   d2: number; u2: number; am: number;
-  // flowers only: colour at the start / at the end, size at the start / at the end, petal turn
-  sr: number; sg: number; sb: number; tr: number; tg: number; tb: number; ss: number; ts: number; pc: number; v: number;
+  // dots only: colour at the start / at the end, and the particle's own palette colour
+  sr: number; sg: number; sb: number; tr: number; tg: number; tb: number; pc: number;
 }
 
 const rnd = Math.random;
@@ -143,58 +136,13 @@ const wind = (x: number, y: number, k: number): [number, number] => [
   Math.cos(x * 0.01 + k * 0.6) * 34 + Math.sin(y * 0.007 + k * 2.1) * 22,
 ];
 
-/** Pre-drawn flowers: one small canvas per (size, colour, turn), made when first needed and reused. */
-function makeSprites() {
-  const cache = new Map<number, HTMLCanvasElement>();
-  return {
-    get(size: number, r: number, g: number, b: number, v: number): HTMLCanvasElement {
-      const qr = r >> 4;
-      const qg = g >> 4;
-      const qb = b >> 4;
-      const key = (((size * 16 + qr) * 16 + qg) * 16 + qb) * 2 + v;
-      const hit = cache.get(key);
-      if (hit) return hit;
-      const d = size + 2;
-      const cv = document.createElement("canvas");
-      cv.width = cv.height = d;
-      const g2 = cv.getContext("2d");
-      if (g2) {
-        const c = d / 2;
-        const cr = Math.min(255, qr * 16 + 8);
-        const cg = Math.min(255, qg * 16 + 8);
-        const cb = Math.min(255, qb * 16 + 8);
-        g2.fillStyle = `rgb(${cr},${cg},${cb})`;
-        const pr = size * 0.28;
-        const dist = size * 0.27;
-        for (let k = 0; k < 5; k++) {
-          const a = v * 0.63 + (k * Math.PI * 2) / 5;
-          g2.beginPath();
-          g2.arc(c + Math.cos(a) * dist, c + Math.sin(a) * dist, pr, 0, Math.PI * 2);
-          g2.fill();
-        }
-        // a small, soft centre (a paler tint of the petal colour); too tiny to draw on the smallest flowers
-        if (size >= 4) {
-          g2.fillStyle = `rgb(${Math.round(cr + (255 - cr) * 0.55)},${Math.round(cg + (255 - cg) * 0.5)},${Math.round(cb + (255 - cb) * 0.3)})`;
-          g2.beginPath();
-          g2.arc(c, c, size * 0.15, 0, Math.PI * 2);
-          g2.fill();
-        }
-      }
-      cache.set(key, cv);
-      return cv;
-    },
-    clear: () => cache.clear(),
-  };
-}
-
 export function createMorph(
   canvas: HTMLCanvasElement,
   oldTargets: Target[],
   hooks: MorphHooks,
   style: MorphStyle = "stars",
 ): MorphHandle {
-  const flowers = style === "flowers";
-  const T = flowers ? FLOWER_TIMING : STAR_TIMING;
+  const dots = style === "dots";
   const px = canvas.getContext("2d");
   const W = (canvas.width = window.innerWidth);
   const H = (canvas.height = window.innerHeight);
@@ -203,14 +151,13 @@ export function createMorph(
     hooks.onDone();
     return { formTo: () => undefined, abort: () => undefined, destroy: () => undefined };
   }
-  // stars are written pixel by pixel; flowers are drawn as little pictures
-  const img = flowers ? null : px.createImageData(W, H);
-  const u32 = img ? new Uint32Array(img.data.buffer) : new Uint32Array(0);
-  const sprites = makeSprites();
+  // every particle is written pixel by pixel into one buffer, which is drawn once per frame
+  const img = px.createImageData(W, H);
+  const u32 = new Uint32Array(img.data.buffer);
 
   // ---- one particle per point of the old page (kept in Hilbert order so neighbours stay neighbours)
   const stars = isLowEndDevice() ? STARS_LOW : STARS_FULL;
-  const N = flowers ? Math.min(MAX_FLOWERS, Math.floor((W * H) / 50)) : Math.min(stars.cap, Math.floor((W * H) / stars.px));
+  const N = Math.min(stars.cap, Math.floor((W * H) / stars.px));
   const src = orderAndThin(oldTargets, N, W, H);
   const A = src.length; // particles that start as part of the old page
   const cx = W / 2;
@@ -227,16 +174,16 @@ export function createMorph(
     const L = Math.hypot(dx, dy) || 1;
     const w = wind(sx, sy, 0);
     const push = 8 + rnd() * 26;
-    const pc = (rnd() * PETALS.length) | 0; // this flower's own petal colour
-    const own = PETALS[pc];
-    const sc3 = s && s[5] !== undefined ? [s[5], s[6] ?? 0, s[7] ?? 0] : own; // colour of the old page's picture, else a petal colour
+    const pc = (rnd() * DOT_COLORS.length) | 0; // this dot's own palette colour
+    const own = DOT_COLORS[pc];
+    const sc3 = s && s[5] !== undefined ? [s[5], s[6] ?? 0, s[7] ?? 0] : own; // colour of the old page's picture, else a palette colour
     return {
       sx, sy, sc: s ? s[2] : 190, hasSrc: !!s,
-      sr: sc3[0], sg: sc3[1], sb: sc3[2], tr: 0, tg: 0, tb: 0, ss: s && s[8] ? SIZE_BIG : SIZE_SMALL, ts: SIZE_SMALL, pc, v: rnd() < 0.5 ? 0 : 1,
+      sr: sc3[0], sg: sc3[1], sb: sc3[2], tr: 0, tg: 0, tb: 0, pc,
       vx: w[0] + (dx / L) * push + (rnd() - 0.5) * 10, vy: w[1] + (dy / L) * push + (rnd() - 0.5) * 10,
       d1: rnd() * 0.3, u1: 0.6 + rnd() * 0.4,
       f1: 0.6 + rnd() * 1.0, f2: 0.6 + rnd() * 1.0, q1: rnd() * 6.28, q2: rnd() * 6.28, ax: 2 + rnd() * 5, ay: 2 + rnd() * 5,
-      big: rnd() < 0.03,
+      big: rnd() < 0.03 || (dots && !!(s && s[8])), // a few brighter 2px stars; light theme: picture dots too
       fx: 0, fy: 0, tx: 0, ty: 0, tc: 255, hasT: false, d2: Infinity, u2: 1.6, am: 0,
     };
   });
@@ -297,12 +244,12 @@ export function createMorph(
           p.tg = target[6] ?? 0;
           p.tb = target[7] ?? 0;
         } else {
-          const own = PETALS[(p.pc + 3) % PETALS.length]; // text and boxes: a petal colour
+          const own = DOT_COLORS[(p.pc + 3) % DOT_COLORS.length]; // text and boxes: a palette colour
           p.tr = own[0];
           p.tg = own[1];
           p.tb = own[2];
         }
-        p.ts = target[8] ? SIZE_BIG : SIZE_SMALL;
+        if (dots && target[8]) p.big = true; // pictures: slightly fuller dots so the photo reads
       }
     });
     formed = true;
@@ -321,8 +268,7 @@ export function createMorph(
     if (destroyed) return;
     const t = (now - T0) / 1000;
     if (!formed && (pending || aborted) && (aborted || t >= MIN_DISMANTLE)) schedule(t);
-    if (flowers) px!.clearRect(0, 0, W, H);
-    else u32.fill(0);
+    u32.fill(0);
     const o: [number, number] = [0, 0];
     const since = formed ? t - Tf : 0;
 
@@ -333,10 +279,9 @@ export function createMorph(
       let c: number;
       let al = 1;
       let br = 1;
-      let fr = p.sr; // flowers: colour and size right now
+      let fr = p.sr; // dots: colour right now
       let fg = p.sg;
       let fb = p.sb;
-      let fs = p.ss;
 
       const flying = formed && t >= p.d2;
       if (!flying) {
@@ -368,7 +313,6 @@ export function createMorph(
         fr = p.sr + (p.tr - p.sr) * e;
         fg = p.sg + (p.tg - p.sg) * e;
         fb = p.sb + (p.tb - p.sb) * e;
-        fs = (p.ss + (p.ts - p.ss) * e) * (0.78 + 0.22 * e); // small in flight, blooming as it lands
         br = 0.9 + 0.25 * Math.sin(Math.PI * e);
         if (e >= 1) {
           x += Math.sin(t * 2.2 + i) * 0.3;
@@ -379,25 +323,19 @@ export function createMorph(
         if (!p.hasSrc) al *= ez(cl(e / 0.5)); // an extra star fades in while it travels, never switching on in place
       }
 
-      const a = al * br * 255;
+      // Dots: the palette / picture colour, and on text and box outlines the ink strength (c) sets the opacity so faint borders stay faint.
+      const a = al * br * 255 * (dots ? 0.55 + 0.45 * Math.min(1, c / 255) : 1);
       if (a < 2) continue;
-      if (flowers) {
-        const spr = sprites.get(Math.max(2, Math.min(9, Math.round(fs))), fr, fg, fb, p.v);
-        px!.globalAlpha = cl(al * br);
-        px!.drawImage(spr, Math.round(x - spr.width / 2), Math.round(y - spr.height / 2));
-        continue;
-      }
-      const r = c;
-      const g = c;
-      const b = Math.min(255, c * 1.04);
+      const r = dots ? fr : c;
+      const g = dots ? fg : c;
+      const b = dots ? fb : Math.min(255, c * 1.04);
       put(x, y, r, g, b, a);
       if (p.big) {
         put(x + 1, y, r, g, b, a * 0.7);
         put(x, y + 1, r, g, b, a * 0.7);
       }
     }
-    if (flowers) px!.globalAlpha = 1;
-    if (img) px!.putImageData(img, 0, 0);
+    px!.putImageData(img, 0, 0);
 
     if (formed) {
       if (!revealed && since >= (aborted ? 0 : T.revealAt)) {
@@ -424,7 +362,6 @@ export function createMorph(
     destroy() {
       destroyed = true;
       cancelAnimationFrame(raf);
-      sprites.clear();
     },
   };
 }

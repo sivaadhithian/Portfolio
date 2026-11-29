@@ -42,7 +42,7 @@ interface Run {
 }
 
 /**
- * Page morph: the stars (dark theme) or tiny flowers (light theme) of the page you are leaving come apart
+ * Page morph: the stars (dark theme) or coloured dots (light theme) of the page you are leaving come apart
  * and fly into the next page (see src/lib/morph). Works for link clicks and for Back/Forward. Plain navigation
  * for reduced-motion users and while the homepage intro is playing. Switching the theme (the push transition in
  * lib/theme/switchTheme.ts) stops a running morph at once, so it can never play on in the other theme.
@@ -96,7 +96,7 @@ export default function PageMorph() {
       if (mine !== epoch.current) return; // a theme switch cancelled this meanwhile (it already opened the page)
 
       if (!pushTo) html.dataset.morph = "hide"; // Back/Forward: the new page is already in: freeze its entrance animation
-      const light = html.dataset.theme === "light"; // light theme: tiny flowers instead of stars
+      const light = html.dataset.theme === "light"; // light theme: the same morph, with coloured dots instead of white stars
       const before = sampleScene(scene(), window.innerWidth, window.innerHeight); // the page you are leaving
       canvas.style.display = "block";
       const engine = createMorph(
@@ -108,12 +108,10 @@ export default function PageMorph() {
           },
           onDone: finish,
         },
-        light ? "flowers" : "stars",
+        light ? "dots" : "stars",
       );
-      // Stars stand in for the old page at once. The flowers are drawn over a bright page, so the old page
-      // fades out (0.45s) as the flowers lift off it. (Back/Forward already changed the page: hide at once.)
-      const fadeOld = light && !!pushTo;
-      html.dataset.morph = fadeOld ? "fade" : "hide";
+      // The dots stand in for the old page at once (same as the stars in the dark theme).
+      html.dataset.morph = "hide";
       const current: Run = { engine, waiting: true };
       run.current = current;
       window.addEventListener("wheel", stopScroll, { passive: false });
@@ -124,11 +122,6 @@ export default function PageMorph() {
         }, READY_TIMEOUT_MS),
         window.setTimeout(finish, SAFETY_MS),
       );
-      if (fadeOld) {
-        await sleep(450);
-        if (run.current !== current) return; // finished or aborted meanwhile
-        html.dataset.morph = "hide";
-      }
       if (pushTo) {
         pendingPush.current = null;
         router.push(pushTo);
