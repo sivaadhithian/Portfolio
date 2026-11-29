@@ -1,0 +1,686 @@
+@import "tailwindcss";
+
+/* Design tokens: cinematic dark monochrome */
+:root {
+  --background: #050505;
+  --foreground: #f2f2f2;
+  --muted: #9a9a9a;
+  --line: rgba(255, 255, 255, 0.14);
+  --glass: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Name font. Phosphate is used only once a licensed font file is supplied. */
+  --font-display: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Silver metal gradient used on headings */
+@utility text-metal {
+  background: linear-gradient(180deg, #ffffff, #8c8c8c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Galaxy intro (homepage) ---------- */
+.intro-fade { transition: opacity 3.2s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s); }
+.intro-bg { transition: opacity 3.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.intro-overlay { display: none; position: fixed; inset: 0; z-index: 60; }
+html[data-intro="active"] .intro-overlay,
+html[data-intro="reveal"] .intro-overlay { display: block; }
+html[data-intro="reveal"] .intro-overlay { pointer-events: none; }
+html[data-intro="reveal"] .intro-bg { opacity: 0; }
+html[data-intro="active"] .intro-fade { opacity: 0; pointer-events: none; }
+html[data-intro="active"],
+html[data-intro="active"] body { overflow: hidden; }
+@keyframes intro-pulse { 50% { opacity: 0.35; } }
+.intro-hint { animation: intro-pulse 2.6s ease-in-out infinite; }
+
+.portrait-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(180deg, transparent, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(180deg, transparent, #000 10%);
+  mask-composite: intersect;
+}
+
+/* === STATIC DESKTOP LAYOUT ===================================================================
+   On a mouse/trackpad device the site keeps its desktop design when the window is made smaller:
+   nothing reflows; the page scrolls sideways instead. Touch devices (phones, tablets) keep the
+   responsive layout. To make desktop windows responsive too, delete this whole block.         */
+@custom-variant bp-sm {
+  @media (min-width: 40rem), (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
+@custom-variant bp-md {
+  @media (min-width: 48rem), (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
+@custom-variant bp-lg {
+  @media (min-width: 64rem), (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
+@custom-variant bp-xl {
+  @media (min-width: 80rem), (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
+@custom-variant bp-max-md {
+  @media (max-width: 47.99rem) and (not ((hover: hover) and (pointer: fine))) {
+    @slot;
+  }
+}
+/* Components use bp-sm / bp-md / bp-lg / bp-xl in place of Tailwind's sm / md / lg / xl. */
+:root { --vw: 1vw; }
+@media (hover: hover) and (pointer: fine) {
+  :root { --vw: max(1vw, 12.8px); } /* 1% of a 1280px-wide window, never smaller */
+  html, body { min-width: 1280px; }
+  body { position: relative; }
+}
+/* ============================================================================================= */
+
+
+/* Screenshot slideshow: thin progress line that fills while a slide is showing */
+@keyframes slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.slide-progress { animation-name: slide-progress; animation-timing-function: linear; animation-fill-mode: forwards; }
+@media (prefers-reduced-motion: reduce) { .slide-progress { display: none; } }
+
+/* ---------- Page morph (see src/components/layout/PageMorph.tsx) ---------- */
+html[data-morph="hide"] main,
+html[data-morph="hide"] footer {
+  opacity: 0;
+  transition: none;
+  pointer-events: none;
+}
+html[data-morph="reveal"] main,
+html[data-morph="reveal"] footer {
+  opacity: 1;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* ---------- Phone layout helpers ---------- */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+/* soft fade at the edges of the sideways-scrolling link strip */
+.nav-strip {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 30px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 30px), transparent 100%);
+}
+/* On phones the portrait sits on top of the page; its lower edge melts into the background */
+@media (max-width: 47.99rem) and (not ((hover: hover) and (pointer: fine))) {
+  .portrait-top {
+    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  }
+}
+
+/* ================================ LIGHT THEME (blue daytime sky) =================================
+   <html data-theme="light"> is set by the inline script in app/layout.tsx / by ThemeToggle.
+   Almost every colour in the site is written as white / black (text-white, bg-black/30, ...), and
+   Tailwind reads them from --color-white / --color-black. Swapping those two variables flips the
+   whole site at once: "white" becomes deep navy and "black" becomes white.                       */
+html[data-theme="light"] {
+  --color-white: #0b2545;
+  --color-black: #ffffff;
+  --background: #4a9ae6;
+  --foreground: #0b2545;
+  --muted: #2f4d6e;
+  --line: rgba(11, 37, 69, 0.22);
+  --glass: rgba(255, 255, 255, 0.45);
+  color-scheme: light;
+}
+/* Light theme: multicolour fonts. Every heading ("text-metal") runs blue -> violet -> magenta -> orange.
+   The hero name has its own: SIVA in blues, ADHITHIAN in the full range; the tagline's three parts get their own colours. */
+html[data-theme="light"] .text-metal {
+  background-image: linear-gradient(100deg, #1a5fd6 0%, #5638d6 38%, #b0449f 70%, #ff7a3d 100%);
+}
+html[data-theme="light"] #hero-name > span,
+html[data-theme="light"] #hero-name > b {
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html[data-theme="light"] #hero-name > span { background-image: linear-gradient(120deg, #0a5bd1 0%, #1aa3dc 100%); }
+html[data-theme="light"] #hero-name > b { background-image: linear-gradient(105deg, #3556b8 0%, #5b3fd0 36%, #b04aa6 68%, #ff7a3d 100%); }
+html[data-theme="light"] .tag-seg-0, html[data-theme="light"] .tag-sep-1 { color: #1e2a44; }
+html[data-theme="light"] .tag-sep-2 { color: #cf4e62; }
+html[data-theme="light"] .tag-seg-1,
+html[data-theme="light"] .tag-seg-2 {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .tag-seg-1 { background-image: linear-gradient(90deg, #3f4fd2 0%, #7a43c4 100%); }
+html[data-theme="light"] .tag-seg-2 { background-image: linear-gradient(90deg, #cf4e8e 0%, #e0603a 100%); }
+/* the white logo becomes dark ink on the bright sky */
+html[data-theme="light"] img[src*="logo-sa"] { filter: brightness(0); }
+/* light theme: the real photo replaces the star-dot portrait */
+.portrait-photo { display: none; }
+html[data-theme="light"] .portrait-photo { display: block; }
+html[data-theme="light"] [data-dot-portrait] canvas { display: none; }
+/* cards: soft frosted white so they stand out from the clouds */
+html[data-theme="light"] [class*="bg-white/[0.0"] { background-color: rgba(255, 255, 255, 0.4); }
+html[data-theme="light"] [class*="from-white/["] { background-image: none; background-color: rgba(255, 255, 255, 0.5); }
+
+/* night layers (dark) and the day layer (light) cross-fade */
+.night-layer { transition: opacity 1s ease; }
+html[data-theme="light"] .night-layer { opacity: 0; }
+.day-layer { opacity: 0; transition: opacity 1s ease; }
+html[data-theme="light"] .day-layer { opacity: 1; }
+@keyframes cloud-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.cloud-drift { animation: cloud-drift linear infinite; will-change: transform; }
+
+/* theme switch (see ThemeToggle.tsx): the knob slides, the icons swap emphasis */
+.theme-knob { transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.6s; }
+html[data-theme="light"] .theme-knob { transform: translateX(34px); }
+.theme-moon { color: var(--color-black); }
+.theme-sun { color: color-mix(in oklab, var(--color-white) 70%, transparent); }
+html[data-theme="light"] .theme-moon { color: color-mix(in oklab, var(--color-white) 70%, transparent); }
+html[data-theme="light"] .theme-sun { color: var(--color-black); }
+/* while switching, colours glide instead of snapping */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: color 0.7s ease, background-color 0.7s ease, border-color 0.7s ease, fill 0.7s ease, stroke 0.7s ease !important;
+  }
+}
+
+/* ---------- Page morph, light theme: the old page fades while the flowers lift off ---------- */
+html[data-morph="fade"] main,
+html[data-morph="fade"] footer {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+/* ---------- Light theme: colourful flower widgets ----------
+   Cards, chips, icons, buttons and numbers pick up petal colours (pink, orange, gold, violet, rose, magenta),
+   each tile/chip in its own colour, and tiles get a small flower in the corner. The hooks are the .flower-*
+   classes added in the components. Colours are space-separated r g b so they can take an alpha: rgb(var(--cs) / .3). */
+html[data-theme="light"] {
+  --flower-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23000'%3E%3Ccircle cx='20' cy='9' r='8.5'/%3E%3Ccircle cx='30.5' cy='16.6' r='8.5'/%3E%3Ccircle cx='26.5' cy='28.9' r='8.5'/%3E%3Ccircle cx='13.5' cy='28.9' r='8.5'/%3E%3Ccircle cx='9.5' cy='16.6' r='8.5'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3C/g%3E%3C/svg%3E");
+}
+html[data-theme="light"] :is(.flower-chip, .flower-tile, .flower-card, .flower-num) { --cs: 255 79 139; }
+html[data-theme="light"] :is(.flower-chip:nth-child(6n+2), .flower-tile:nth-child(6n+2), li:nth-child(6n+2) > .flower-chip, li:nth-child(6n+2) > .flower-tile, div:nth-child(6n+2) > .flower-num) { --cs: 255 140 40; }
+html[data-theme="light"] :is(.flower-chip:nth-child(6n+3), .flower-tile:nth-child(6n+3), li:nth-child(6n+3) > .flower-chip, li:nth-child(6n+3) > .flower-tile, div:nth-child(6n+3) > .flower-num) { --cs: 245 175 15; }
+html[data-theme="light"] :is(.flower-chip:nth-child(6n+4), .flower-tile:nth-child(6n+4), li:nth-child(6n+4) > .flower-chip, li:nth-child(6n+4) > .flower-tile, div:nth-child(6n+4) > .flower-num) { --cs: 139 92 246; }
+html[data-theme="light"] :is(.flower-chip:nth-child(6n+5), .flower-tile:nth-child(6n+5), li:nth-child(6n+5) > .flower-chip, li:nth-child(6n+5) > .flower-tile, div:nth-child(6n+5) > .flower-num) { --cs: 244 63 94; }
+html[data-theme="light"] :is(.flower-chip:nth-child(6n), .flower-tile:nth-child(6n), li:nth-child(6n) > .flower-chip, li:nth-child(6n) > .flower-tile, div:nth-child(6n) > .flower-num) { --cs: 217 70 239; }
+
+/* big cards: a soft pastel garden gradient */
+html[data-theme="light"] .flower-card {
+  background: linear-gradient(135deg, rgba(255, 236, 246, 0.74), rgba(255, 246, 222, 0.68) 55%, rgba(238, 230, 255, 0.7));
+  border-color: rgba(255, 79, 139, 0.4);
+  box-shadow: 0 18px 40px -22px rgba(255, 79, 139, 0.55);
+}
+/* tiles: tinted in their own colour, with a flower in the corner */
+html[data-theme="light"] .flower-tile {
+  position: relative;
+  background: linear-gradient(135deg, rgb(var(--cs) / 0.26), rgb(var(--cs) / 0.06) 70%), rgba(255, 255, 255, 0.62);
+  border-color: rgb(var(--cs) / 0.7);
+  box-shadow: 0 14px 30px -18px rgb(var(--cs) / 0.9);
+}
+html[data-theme="light"] .flower-tile:hover { border-color: rgb(var(--cs)); }
+html[data-theme="light"] .flower-tile::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  right: -9px;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  transform: rotate(14deg);
+  background: radial-gradient(circle at 50% 50%, #ffe27a 0 17%, rgb(var(--cs)) 19%);
+  -webkit-mask: var(--flower-mask) center / contain no-repeat;
+  mask: var(--flower-mask) center / contain no-repeat;
+}
+/* chips */
+html[data-theme="light"] .flower-chip {
+  background: linear-gradient(rgb(var(--cs) / 0.2), rgb(var(--cs) / 0.2)), rgba(255, 255, 255, 0.66);
+  border-color: rgb(var(--cs) / 0.85);
+  color: #0b2545;
+}
+html[data-theme="light"] button.flower-chip:hover { background: linear-gradient(rgb(var(--cs) / 0.4), rgb(var(--cs) / 0.4)), rgba(255, 255, 255, 0.7); }
+/* icon boxes: solid petal colour, white icon */
+html[data-theme="light"] .flower-icon {
+  background: linear-gradient(135deg, rgb(var(--cs)), rgb(var(--cs) / 0.72));
+  border-color: transparent;
+}
+html[data-theme="light"] .flower-icon svg { color: #fff; }
+/* buttons */
+html[data-theme="light"] .flower-btn {
+  background-image: linear-gradient(135deg, #ff4f8b, #ff8a3c);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(255, 79, 139, 0.85);
+}
+html[data-theme="light"] .flower-btn:hover { background-image: linear-gradient(135deg, #ff2f77, #ff7a1f); }
+html[data-theme="light"] .flower-btn-outline { border-color: #ff4f8b; background: rgba(255, 255, 255, 0.55); color: #0b2545; }
+html[data-theme="light"] .flower-btn-outline:hover { background: rgba(255, 79, 139, 0.2); }
+/* search box */
+html[data-theme="light"] .flower-input { border-color: rgba(255, 79, 139, 0.7); background: rgba(255, 255, 255, 0.72); }
+html[data-theme="light"] .flower-input:focus { border-color: #ff4f8b; box-shadow: 0 0 0 3px rgba(255, 79, 139, 0.2); }
+/* big numbers, timeline dots, social icons, theme knob */
+html[data-theme="light"] .flower-num { color: color-mix(in oklab, rgb(var(--cs)) 82%, #0b2545); }
+html[data-theme="light"] .flower-dot { background: radial-gradient(circle, #ffe27a 0 28%, #ff4f8b 31%); }
+html[data-theme="light"] .flower-social[aria-label*="GitHub" i] { color: #7c3aed; }
+html[data-theme="light"] .flower-social[aria-label*="LinkedIn" i] { color: #e11d74; }
+html[data-theme="light"] .flower-social[aria-label*="mail" i] { color: #ea580c; }
+html[data-theme="light"] .theme-knob { background-image: linear-gradient(135deg, #ffd23f, #ff8a3c); }
+
+/* Switching to light mode: the hidden page must not glide between colours while the flowers read it. */
+html.theme-switching[data-morph] main *,
+html.theme-switching[data-morph] main *::before,
+html.theme-switching[data-morph] main *::after,
+html.theme-switching[data-morph] footer *,
+html.theme-switching[data-morph] footer *::before,
+html.theme-switching[data-morph] footer *::after {
+  transition: none !important;
+}
+
+/* While a morph runs the page is hidden and being read by the flowers/stars: skip the fade-and-rise entrance
+   (Reveal) so the page is read where it will END UP, not 18px lower mid-animation (Back/Forward, a quick theme switch). */
+html[data-morph] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ================= Theme switch: a "flow" (like Canva's Flow transition) =================
+   Played by switchTheme() (src/lib/theme/switchTheme.ts) with the browser's View Transitions API, in both directions
+   (dark -> light and light -> dark). The page is split into three layers that move on their own:
+     - the PAGE (text, cards, portrait): the old one is pushed out to the left while the new one flows in from the right
+       right behind it, edge to edge, speeding up then settling, with a sideways motion blur while it moves;
+     - the NAVIGATION: the same, a little quicker, so it feels like depth;
+     - the SKY: it does not slide. It melts from the old sky into the new one as a soft gradient (black to blue, or blue
+       to black), starting a moment after the page has begun to move and finishing as it lands.
+   The page itself is the same, only the theme travels. Change the feel with the variables below. */
+@property --theme-seam { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+html {
+  --theme-time: 4.6s; /* how long the journey takes (the sky finishes a little after it, see --theme-sky-*) */
+  --theme-ease: cubic-bezier(0.72, 0, 0.18, 1); /* quick in the middle, settles slowly (like Flow) */
+  --theme-sky-delay: 0.3; /* the sky starts melting after this share of the journey... */
+  --theme-sky-length: 0.8; /* ...and takes this share of it */
+  --theme-sky-soft: 90%; /* how long (wide) the black-to-blue gradient is, as a share of the screen width */
+}
+/* while it runs nothing else may glide */
+html[data-vt] *, html[data-vt] *::before, html[data-vt] *::after { transition: none !important; }
+/* the layers. (The browser's own "root" picture always has an opaque background, so the page is snapshotted as its
+   parts instead, which keep their transparency; the leftover root picture is sent to the very back, under the sky.) */
+html[data-vt] .sky-stack { view-transition-name: sky; }
+html[data-vt] header.site-nav { view-transition-name: nav-desktop; }
+html[data-vt] div.site-nav { view-transition-name: nav-phone; }
+html[data-vt] main { view-transition-name: page; }
+html[data-vt] footer { view-transition-name: page-foot; }
+html[data-vt]::view-transition-group(root) { z-index: -2; }
+html[data-vt]::view-transition-group(sky) { z-index: -1; }
+html[data-vt]::view-transition-old(root), html[data-vt]::view-transition-new(root) { animation: none; }
+
+html[data-vt]::view-transition-old(page),
+html[data-vt]::view-transition-new(page),
+html[data-vt]::view-transition-old(page-foot),
+html[data-vt]::view-transition-new(page-foot),
+html[data-vt]::view-transition-old(nav-desktop),
+html[data-vt]::view-transition-new(nav-desktop),
+html[data-vt]::view-transition-old(nav-phone),
+html[data-vt]::view-transition-new(nav-phone) {
+  animation-duration: var(--theme-time), var(--theme-time);
+  animation-timing-function: var(--theme-ease), linear;
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+html[data-vt]::view-transition-old(page),
+html[data-vt]::view-transition-old(page-foot),
+html[data-vt]::view-transition-old(nav-desktop),
+html[data-vt]::view-transition-old(nav-phone) { animation-name: theme-flow-out, theme-blur; }
+html[data-vt]::view-transition-new(page),
+html[data-vt]::view-transition-new(page-foot),
+html[data-vt]::view-transition-new(nav-desktop),
+html[data-vt]::view-transition-new(nav-phone) { animation-name: theme-flow-in, theme-blur; }
+/* the navigation leads the page a little */
+html[data-vt]::view-transition-old(nav-desktop), html[data-vt]::view-transition-new(nav-desktop),
+html[data-vt]::view-transition-old(nav-phone), html[data-vt]::view-transition-new(nav-phone) {
+  animation-duration: calc(var(--theme-time) * 0.86), calc(var(--theme-time) * 0.86);
+}
+@keyframes theme-flow-out { to { transform: translateX(-100%); } }
+@keyframes theme-flow-in { from { transform: translateX(100%); } }
+/* sideways motion blur: none at rest, strongest at full speed (the filters are in app/layout.tsx) */
+@keyframes theme-blur {
+  0%, 100% { filter: none; }
+  8%, 92% { filter: url(#theme-hb-1); }
+  18%, 82% { filter: url(#theme-hb-2); }
+  30%, 70% { filter: url(#theme-hb-3); }
+  42%, 58% { filter: url(#theme-hb-4); }
+  50% { filter: url(#theme-hb-5); }
+}
+
+/* the sky: it drifts slowly past (a gentle zoom and slide, like scenery while you travel), the old one stays underneath
+   and the new one is revealed as a very soft gradient from the right. The zoom keeps the edges covered the whole time. */
+html[data-vt]::view-transition-old(sky) {
+  animation: theme-sky-out var(--theme-time) var(--theme-ease) both;
+  mix-blend-mode: normal;
+}
+html[data-vt]::view-transition-new(sky) {
+  animation:
+    theme-sky-in var(--theme-time) var(--theme-ease) both,
+    theme-sky-melt calc(var(--theme-time) * var(--theme-sky-length)) cubic-bezier(0.4, 0, 0.3, 1)
+      calc(var(--theme-time) * var(--theme-sky-delay)) both;
+  mix-blend-mode: normal;
+  -webkit-mask-image: linear-gradient(to left, #000 calc(var(--theme-seam) - var(--theme-sky-soft)), transparent var(--theme-seam));
+  mask-image: linear-gradient(to left, #000 calc(var(--theme-seam) - var(--theme-sky-soft)), transparent var(--theme-seam));
+}
+@keyframes theme-sky-out { to { transform: translateX(-5%) scale(1.1); } }
+@keyframes theme-sky-in { from { transform: translateX(5%) scale(1.1); } }
+@keyframes theme-sky-melt { from { --theme-seam: 0%; } to { --theme-seam: calc(100% + var(--theme-sky-soft)); } }
+
+/* Scenery that flies past during the journey (src/components/layout/ThemeTravel.tsx): clouds on the way to light,
+   stars on the way to dark. It sits above the sky and below the page, and exists only while a switch runs. Each
+   group fades in, travels and fades out within --theme-time, so nothing is left behind when the switch ends. */
+.theme-travel { display: none; }
+html[data-vt] .theme-travel { display: block; view-transition-name: travel; }
+html[data-vt="to-light"] .travel-stars { display: none; }
+html[data-vt="to-dark"] .travel-clouds { display: none; }
+html[data-vt]::view-transition-group(travel) { z-index: -1; }
+html[data-vt]::view-transition-old(travel) { display: none; }
+html[data-vt]::view-transition-new(travel) { animation: none; mix-blend-mode: normal; }
+
+.travel-clouds, .travel-stars { position: absolute; inset: 0; }
+html[data-vt] .travel-clouds, html[data-vt] .travel-stars { animation: travel-fade var(--theme-time) linear both; }
+@keyframes travel-fade { 0% { opacity: 0; } 14% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
+
+.travel-cloud { position: absolute; left: 0; will-change: transform; }
+html[data-vt] .travel-cloud {
+  animation: travel-cloud-fly calc(var(--theme-time) * var(--dur)) cubic-bezier(0.4, 0, 0.3, 1) calc(var(--theme-time) * var(--delay)) both;
+}
+@keyframes travel-cloud-fly {
+  from { transform: translate3d(108vw, 0, 0); }
+  to { transform: translate3d(calc(-1 * var(--w) - 8vw), 0, 0); }
+}
+
+.travel-stars-far, .travel-stars-near { position: absolute; left: 0; top: 0; will-change: transform; }
+.travel-stars-far > span, .travel-stars-near > span { display: block; width: 1.5px; height: 1.5px; transform-origin: 0 0; }
+.travel-stars-far > span { transform: scaleX(4); }
+.travel-stars-near > span { width: 2px; height: 2px; transform: scaleX(8); }
+html[data-vt] .travel-stars-far { animation: travel-stars-far calc(var(--theme-time) * 0.95) cubic-bezier(0.4, 0, 0.3, 1) both; }
+html[data-vt] .travel-stars-near { animation: travel-stars-near calc(var(--theme-time) * 0.8) cubic-bezier(0.4, 0, 0.3, 1) both; }
+@keyframes travel-stars-far { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100vw, 0, 0); } }
+@keyframes travel-stars-near { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-160vw, 0, 0); } }
+
+/* Sunrise / dusk glow. It is as wide as the soft edge of the sky melt and sweeps across with exactly the same timing,
+   so it sits on the front edge where black and blue meet and turns that muddy blend into a sunrise (going to light:
+   violet, pink, gold) or a sunset (going to dark: gold, pink, violet). Strongest near the horizon. */
+.travel-glow, .travel-haze { position: absolute; top: 0; bottom: 0; }
+.travel-glow {
+  left: 0;
+  width: var(--theme-sky-soft);
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 45%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 45%, rgba(0, 0, 0, 0.25) 100%);
+}
+html[data-vt="to-light"] .travel-glow {
+  background: linear-gradient(90deg, rgba(40, 20, 90, 0) 0%, rgba(110, 60, 170, 0.45) 28%, rgba(255, 120, 130, 0.6) 52%, rgba(255, 190, 120, 0.55) 74%, rgba(255, 230, 170, 0) 100%);
+}
+html[data-vt="to-dark"] .travel-glow {
+  background: linear-gradient(90deg, rgba(255, 200, 140, 0) 0%, rgba(255, 170, 110, 0.55) 26%, rgba(235, 95, 140, 0.55) 50%, rgba(110, 60, 190, 0.5) 76%, rgba(20, 15, 60, 0) 100%);
+}
+.travel-glow-tint { opacity: 0.35; }
+html[data-vt] .travel-glow {
+  animation: travel-glow-sweep calc(var(--theme-time) * var(--theme-sky-length)) cubic-bezier(0.4, 0, 0.3, 1) calc(var(--theme-time) * var(--theme-sky-delay)) both;
+}
+@keyframes travel-glow-sweep { from { transform: translate3d(100vw, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
+
+.travel-haze { left: 0; right: 0; top: auto; height: 45%; opacity: 0; }
+html[data-vt="to-light"] .travel-haze { background: linear-gradient(to top, rgba(255, 205, 170, 0.4), rgba(255, 205, 170, 0)); }
+html[data-vt="to-dark"] .travel-haze { background: linear-gradient(to top, rgba(150, 110, 220, 0.35), rgba(150, 110, 220, 0)); }
+html[data-vt] .travel-haze { animation: travel-fade var(--theme-time) linear both; }
+
+/* The sun climbs from the horizon to where the light theme's own sun glow sits (top right) and melts into it when going
+   to light; going to dark it starts from that spot, turns orange and sinks below the horizon. */
+.travel-sun {
+  position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; will-change: transform, opacity;
+  width: 46vmin; height: 46vmin; margin: -23vmin 0 0 -23vmin;
+  background: radial-gradient(circle closest-side, #fffbe6 0, #fff3b8 16%, rgba(255, 214, 140, 0.55) 34%, rgba(255, 190, 120, 0.18) 58%, rgba(255, 190, 120, 0) 100%);
+}
+html[data-vt="to-dark"] .travel-sun {
+  background: radial-gradient(circle closest-side, #fff0c8 0, #ffc27a 16%, rgba(255, 140, 80, 0.55) 34%, rgba(255, 110, 80, 0.2) 58%, rgba(255, 110, 80, 0) 100%);
+}
+html[data-vt="to-light"] .travel-sun { animation: travel-sun-rise var(--theme-time) cubic-bezier(0.4, 0, 0.3, 1) both; }
+html[data-vt="to-dark"] .travel-sun { animation: travel-sun-set var(--theme-time) cubic-bezier(0.4, 0, 0.3, 1) both; }
+@keyframes travel-sun-rise {
+  0% { opacity: 0; transform: translate3d(78vw, 112vh, 0); }
+  22% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(86vw, 5vh, 0); }
+}
+@keyframes travel-sun-set {
+  0% { opacity: 0; transform: translate3d(86vw, 5vh, 0); }
+  16% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(78vw, 112vh, 0); }
+}
+
+/* Clouds thin out around the portrait: while the old and the new page cross-fade, the dotted portrait is see-through and
+   a thick cloud behind it looks like film grain. switchTheme.ts measures the portrait box (html[data-pt], --pt-cx/cy/rx/ry)
+   and this fades the clouds to almost nothing around the face with a wide, soft ellipse. (Do NOT cut the portrait's own
+   silhouette out of the clouds: the dark sky showing through the hole reads as a black shadow of you.) */
+html[data-vt][data-pt] .travel-clouds {
+  -webkit-mask-image: radial-gradient(ellipse var(--pt-rx) var(--pt-ry) at var(--pt-cx) var(--pt-cy), rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 30%, rgba(0, 0, 0, 0.55) 62%, #000 100%);
+  mask-image: radial-gradient(ellipse var(--pt-rx) var(--pt-ry) at var(--pt-cx) var(--pt-cy), rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 30%, rgba(0, 0, 0, 0.55) 62%, #000 100%);
+}
+
+/* ---------- Dark theme: planets on the tiles ----------
+   The night-sky counterpart of the light theme's flowers: every ".flower-tile" box (the same hook class) gets a
+   small planet in its top-right corner, cycling Earth, Mars, Saturn, Jupiter, Neptune, the Moon. It is a pure
+   decoration (an absolutely positioned ::before that takes no space and ignores the mouse), so adding content or
+   a whole new box never moves anything: give a new box the "flower-tile" class and it gets the next planet. */
+.flower-tile { position: relative; }
+html:not([data-theme="light"]) {
+  --planet-earth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%239fdcff'/%3E%3Cstop offset='0.45' stop-color='%232f7fd6'/%3E%3Cstop offset='1' stop-color='%230a2d6b'/%3E%3C/radialGradient%3E%3CradialGradient id='sh' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0.55' stop-color='black' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='0.5'/%3E%3C/radialGradient%3E%3CclipPath id='c'%3E%3Ccircle cx='28' cy='28' r='18'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M18 20c4-4 9-3 11 1s-1 6-5 7-8 4-8 9-5-12 2-17z' fill='%2346b36a'/%3E%3Cpath d='M33 31c4-2 8 0 9 4s-3 8-7 7-5-9-2-11z' fill='%233fa35e'/%3E%3Cpath d='M30 14c3-1 6 1 5 3s-5 2-5-3z' fill='%235cc17c'/%3E%3Cellipse cx='24' cy='26' rx='9' ry='2' fill='white' opacity='.35'/%3E%3Cellipse cx='36' cy='22' rx='7' ry='1.6' fill='white' opacity='.3'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23sh)'/%3E%3Ccircle cx='28' cy='28' r='18' fill='none' stroke='%238fc8ff' stroke-opacity='.5' stroke-width='1.2'/%3E%3C/svg%3E");
+  --planet-mars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23ffc09a'/%3E%3Cstop offset='0.5' stop-color='%23d9602f'/%3E%3Cstop offset='1' stop-color='%237a2412'/%3E%3C/radialGradient%3E%3CradialGradient id='sh' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0.55' stop-color='black' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='0.5'/%3E%3C/radialGradient%3E%3CclipPath id='c'%3E%3Ccircle cx='28' cy='28' r='18'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cellipse cx='24' cy='30' rx='5' ry='3' fill='%238a2e18' opacity='.55'/%3E%3Cellipse cx='35' cy='25' rx='4' ry='2.4' fill='%238a2e18' opacity='.45'/%3E%3Ccircle cx='30' cy='36' r='2.2' fill='%238a2e18' opacity='.4'/%3E%3Cellipse cx='28' cy='11.5' rx='8' ry='3' fill='white' opacity='.75'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23sh)'/%3E%3C/svg%3E");
+  --planet-saturn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23fff1c9'/%3E%3Cstop offset='0.5' stop-color='%23dcae60'/%3E%3Cstop offset='1' stop-color='%238b5e2b'/%3E%3C/radialGradient%3E%3CradialGradient id='sh' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0.55' stop-color='black' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='0.5'/%3E%3C/radialGradient%3E%3CclipPath id='c'%3E%3Ccircle cx='28' cy='28' r='18'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg transform='translate(28 28) rotate(-22)'%3E%3Cpath d='M-27 0A27 7.5 0 0 1 27 0' fill='none' stroke='%23c9a86a' stroke-width='3.2'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23g)'/%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23sh)'/%3E%3Cg transform='translate(28 28) rotate(-22)'%3E%3Cpath d='M-27 0A27 7.5 0 0 0 27 0' fill='none' stroke='%23ecd29a' stroke-width='3.2'/%3E%3Cpath d='M-22 0A22 5.8 0 0 0 22 0' fill='none' stroke='%23b99a5e' stroke-width='1.2' stroke-opacity='.8'/%3E%3C/g%3E%3C/svg%3E");
+  --planet-jupiter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23fff0d6'/%3E%3Cstop offset='1' stop-color='%23b9824e'/%3E%3C/radialGradient%3E%3CradialGradient id='sh' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0.55' stop-color='black' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='0.5'/%3E%3C/radialGradient%3E%3CclipPath id='c'%3E%3Ccircle cx='28' cy='28' r='18'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='8' y='8' width='40' height='40' fill='%23ecd2ac'/%3E%3Crect x='8' y='15' width='40' height='5' fill='%23c98d5a'/%3E%3Crect x='8' y='23' width='40' height='6' fill='%23a9693c'/%3E%3Crect x='8' y='31' width='40' height='4' fill='%23d9a874'/%3E%3Crect x='8' y='38' width='40' height='5' fill='%23b87444'/%3E%3Cellipse cx='34' cy='33' rx='4.5' ry='2.6' fill='%23c2452b'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23sh)'/%3E%3C/svg%3E");
+  --planet-neptune: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%239cc0ff'/%3E%3Cstop offset='0.5' stop-color='%233a60dc'/%3E%3Cstop offset='1' stop-color='%230f1f6b'/%3E%3C/radialGradient%3E%3CradialGradient id='sh' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0.55' stop-color='black' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='0.5'/%3E%3C/radialGradient%3E%3CclipPath id='c'%3E%3Ccircle cx='28' cy='28' r='18'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cellipse cx='26' cy='24' rx='9' ry='1.8' fill='white' opacity='.35'/%3E%3Cellipse cx='33' cy='33' rx='8' ry='1.5' fill='white' opacity='.25'/%3E%3Ccircle cx='34' cy='26' r='3' fill='%231b2f9e' opacity='.6'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23sh)'/%3E%3C/svg%3E");
+  --planet-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23f4f4f7'/%3E%3Cstop offset='0.55' stop-color='%23b4b4be'/%3E%3Cstop offset='1' stop-color='%235a5a66'/%3E%3C/radialGradient%3E%3CradialGradient id='sh' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0.55' stop-color='black' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='0.5'/%3E%3C/radialGradient%3E%3CclipPath id='c'%3E%3Ccircle cx='28' cy='28' r='18'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Ccircle cx='22' cy='24' r='4' fill='%23808090' opacity='.5'/%3E%3Ccircle cx='34' cy='32' r='5' fill='%23808090' opacity='.45'/%3E%3Ccircle cx='30' cy='19' r='2.4' fill='%23808090' opacity='.5'/%3E%3Ccircle cx='23' cy='36' r='2.6' fill='%23808090' opacity='.45'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='18' fill='url(%23sh)'/%3E%3C/svg%3E");
+}
+html:not([data-theme="light"]) .flower-tile { --planet: var(--planet-earth); }
+html:not([data-theme="light"]) :is(.flower-tile:nth-child(6n+2), li:nth-child(6n+2) > .flower-tile) { --planet: var(--planet-mars); }
+html:not([data-theme="light"]) :is(.flower-tile:nth-child(6n+3), li:nth-child(6n+3) > .flower-tile) { --planet: var(--planet-saturn); }
+html:not([data-theme="light"]) :is(.flower-tile:nth-child(6n+4), li:nth-child(6n+4) > .flower-tile) { --planet: var(--planet-jupiter); }
+html:not([data-theme="light"]) :is(.flower-tile:nth-child(6n+5), li:nth-child(6n+5) > .flower-tile) { --planet: var(--planet-neptune); }
+html:not([data-theme="light"]) :is(.flower-tile:nth-child(6n), li:nth-child(6n) > .flower-tile) { --planet: var(--planet-moon); }
+html:not([data-theme="light"]) .flower-tile::before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  right: -15px;
+  width: 46px;
+  height: 46px;
+  pointer-events: none;
+  background: var(--planet) center / contain no-repeat;
+  filter: drop-shadow(0 0 7px rgba(150, 185, 255, 0.35));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-theme="light"]) .flower-tile::before { animation: planet-float 7s ease-in-out infinite; }
+  html:not([data-theme="light"]) .flower-tile:nth-child(even)::before,
+  html:not([data-theme="light"]) li:nth-child(even) > .flower-tile::before { animation-delay: -3.5s; }
+}
+@keyframes planet-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-3px) rotate(4deg); } }
+
+/* ---------- 404 page: "Lost in space" (src/app/not-found.tsx) ----------
+   Pure CSS: a field of twinkling dots (two box-shadow layers) and a floating ringed planet standing in for the 0 of "404".
+   Dark = pale stars and a moon-grey planet; light = white and gold sparkles and a pink-orange planet. */
+html { --lost-star-a: rgba(255, 255, 255, 0.9); --lost-star-b: rgba(170, 200, 255, 0.85); }
+html[data-theme="light"] { --lost-star-a: rgba(255, 255, 255, 0.95); --lost-star-b: #ffd23f; }
+.lost-stars { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.lost-stars::before, .lost-stars::after { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 2px; border-radius: 50%; }
+.lost-stars::before {
+  box-shadow:
+    9.6vw 41.0dvh 0 var(--lost-star-a),
+    1.3vw 11.0dvh 0 var(--lost-star-a),
+    59.5vw 33.9dvh 0 var(--lost-star-a),
+    39.8vw 11.6dvh 0 var(--lost-star-a),
+    87.5vw 66.1dvh 0 var(--lost-star-a),
+    48.0vw 53.1dvh 0 var(--lost-star-a),
+    18.6vw 58.2dvh 0 var(--lost-star-a),
+    74.5vw 19.6dvh 0 var(--lost-star-a),
+    14.8vw 50.6dvh 0 var(--lost-star-a),
+    14.0vw 41.2dvh 0 var(--lost-star-a),
+    27.2vw 6.4dvh 0 var(--lost-star-a),
+    34.3vw 80.4dvh 0 var(--lost-star-a),
+    54.5vw 22.0dvh 0 var(--lost-star-a),
+    6.1vw 11.0dvh 0 var(--lost-star-a),
+    98.0vw 75.2dvh 0 var(--lost-star-a),
+    60.0vw 54.5dvh 0 var(--lost-star-a),
+    84.4vw 12.6dvh 0 var(--lost-star-a),
+    77.4vw 81.7dvh 0 var(--lost-star-a),
+    30.0vw 72.1dvh 0 var(--lost-star-a),
+    32.4vw 65.7dvh 0 var(--lost-star-a),
+    25.7vw 20.9dvh 0 var(--lost-star-a),
+    97.5vw 22.3dvh 0 var(--lost-star-a),
+    24.5vw 26.8dvh 0 var(--lost-star-a),
+    50.6vw 20.9dvh 0 var(--lost-star-a),
+    5.2vw 36.0dvh 0 var(--lost-star-a),
+    45.8vw 3.1dvh 0 var(--lost-star-a),
+    97.6vw 12.9dvh 0 var(--lost-star-a),
+    51.4vw 94.7dvh 0 var(--lost-star-a),
+    78.7vw 87.3dvh 0 var(--lost-star-a),
+    93.7vw 66.8dvh 0 var(--lost-star-a),
+    55.0vw 56.6dvh 0 var(--lost-star-a),
+    28.7vw 92.1dvh 0 var(--lost-star-a),
+    46.9vw 70.3dvh 0 var(--lost-star-a),
+    19.3vw 10.2dvh 0 var(--lost-star-a),
+    55.1vw 96.2dvh 0 var(--lost-star-a),
+    43.0vw 26.3dvh 0 var(--lost-star-a),
+    41.0vw 96.1dvh 0 var(--lost-star-a),
+    23.2vw 41.4dvh 0 var(--lost-star-a),
+    69.0vw 26.1dvh 0 var(--lost-star-a),
+    47.2vw 22.1dvh 0 var(--lost-star-a),
+    81.0vw 11.2dvh 0 var(--lost-star-a),
+    14.3vw 41.2dvh 0 var(--lost-star-a),
+    75.5vw 78.1dvh 0 var(--lost-star-a),
+    92.1vw 43.4dvh 0 var(--lost-star-a),
+    11.7vw 51.4dvh 0 var(--lost-star-a),
+    74.3vw 46.8dvh 0 var(--lost-star-a);
+  animation: lost-twinkle 5s ease-in-out infinite;
+}
+.lost-stars::after {
+  width: 3px; height: 3px;
+  box-shadow:
+    67.5vw 47.1dvh 0 var(--lost-star-b),
+    52.4vw 89.7dvh 0 var(--lost-star-b),
+    39.1vw 52.4dvh 0 var(--lost-star-b),
+    48.3vw 95.6dvh 0 var(--lost-star-b),
+    90.6vw 37.0dvh 0 var(--lost-star-b),
+    44.8vw 37.3dvh 0 var(--lost-star-b),
+    11.6vw 42.6dvh 0 var(--lost-star-b),
+    59.1vw 36.8dvh 0 var(--lost-star-b),
+    51.2vw 16.4dvh 0 var(--lost-star-b),
+    89.6vw 69.2dvh 0 var(--lost-star-b),
+    2.4vw 31.3dvh 0 var(--lost-star-b),
+    70.4vw 87.1dvh 0 var(--lost-star-b),
+    58.4vw 9.4dvh 0 var(--lost-star-b),
+    52.7vw 5.3dvh 0 var(--lost-star-b),
+    14.9vw 26.0dvh 0 var(--lost-star-b),
+    62.7vw 34.2dvh 0 var(--lost-star-b),
+    13.1vw 49.0dvh 0 var(--lost-star-b),
+    72.4vw 25.6dvh 0 var(--lost-star-b),
+    78.6vw 2.4dvh 0 var(--lost-star-b),
+    49.8vw 3.4dvh 0 var(--lost-star-b),
+    70.7vw 23.7dvh 0 var(--lost-star-b),
+    89.9vw 79.9dvh 0 var(--lost-star-b);
+  animation: lost-twinkle 7s ease-in-out -3s infinite;
+}
+@keyframes lost-twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+.lost-404 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.04em;
+  font-size: clamp(88px, calc(var(--vw) * 15), 220px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.lost-planet {
+  position: relative;
+  display: inline-block;
+  width: 0.82em;
+  height: 0.82em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f4f4f7 0, #b4b4be 48%, #4a4a58 100%);
+  box-shadow: inset -0.08em -0.08em 0.16em rgba(0, 0, 0, 0.45), 0 0 0.3em rgba(150, 185, 255, 0.3);
+  animation: lost-float 6s ease-in-out infinite;
+}
+.lost-planet::before { /* ring */
+  content: "";
+  position: absolute;
+  left: -26%;
+  right: -26%;
+  top: 38%;
+  height: 24%;
+  border: 0.035em solid rgba(236, 210, 154, 0.85);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+.lost-planet::after { /* craters */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 62%, rgba(90, 90, 110, 0.5) 0 7%, transparent 8%),
+    radial-gradient(circle at 62% 30%, rgba(90, 90, 110, 0.45) 0 9%, transparent 10%),
+    radial-gradient(circle at 66% 68%, rgba(90, 90, 110, 0.4) 0 5%, transparent 6%);
+}
+html[data-theme="light"] .lost-planet {
+  background: radial-gradient(circle at 34% 30%, #fff3b0 0, #ff8a3c 45%, #ff4f8b 100%);
+  box-shadow: inset -0.08em -0.08em 0.16em rgba(139, 30, 90, 0.35), 0 0.12em 0.3em rgba(255, 79, 139, 0.45);
+}
+html[data-theme="light"] .lost-planet::before { border-color: rgba(124, 58, 237, 0.75); }
+html[data-theme="light"] .lost-planet::after {
+  background:
+    radial-gradient(circle at 30% 62%, rgba(255, 255, 255, 0.4) 0 7%, transparent 8%),
+    radial-gradient(circle at 62% 30%, rgba(255, 255, 255, 0.35) 0 9%, transparent 10%),
+    radial-gradient(circle at 66% 68%, rgba(255, 255, 255, 0.3) 0 5%, transparent 6%);
+}
+@keyframes lost-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-0.05em) rotate(4deg); } }
