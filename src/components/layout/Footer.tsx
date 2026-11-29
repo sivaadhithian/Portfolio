@@ -57,9 +57,9 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-
         <p className="mt-12 border-t border-line pt-6 text-center text-sm font-light text-muted">
-          Found a bug? Don&apos;t panic, it&apos;s probably hiding. 🐛 Tell it to come out on the{" "}
+          <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[13px] text-foreground/90">console.log(&quot;Found a bug?&quot;)</code>{" "}
+          Then report it on the{" "}
           <Link href="/contact" className="focus-ring rounded-md underline underline-offset-4 transition-colors hover:text-white">
             Contact page
           </Link>
