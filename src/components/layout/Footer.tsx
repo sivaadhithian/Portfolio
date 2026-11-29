@@ -58,7 +58,15 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+        <p className="mt-12 border-t border-line pt-6 text-center text-sm font-light text-muted">
+          Found a bug? Don&apos;t panic, it&apos;s probably hiding. 🐛 Tell it to come out on the{" "}
+          <Link href="/contact" className="focus-ring rounded-md underline underline-offset-4 transition-colors hover:text-white">
+            Contact page
+          </Link>
+          .
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
           <p className="text-sm font-light text-muted">
             © {COPYRIGHT.year} {COPYRIGHT.name}. All rights reserved.
             {LAST_UPDATED && <span className="block bp-sm:ml-3 bp-sm:inline">Last updated: {LAST_UPDATED}</span>}
