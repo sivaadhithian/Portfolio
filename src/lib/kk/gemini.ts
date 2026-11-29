@@ -43,7 +43,12 @@ export async function askGemini(system: string, turns: readonly Turn[]): Promise
     const cand = data.candidates?.[0];
     const text = (cand?.content?.parts ?? []).map((p) => p.text ?? "").join("").trim();
     if (!text) return { ok: false, reason: cand?.finishReason === "SAFETY" ? "blocked" : "failed" };
-    return { ok: true, text: text.slice(0, MAX_REPLY_CHARS) };
+    const tidy = text
+      .replace(/\*\*/g, "") // no bold markers
+      .replace(/^[ \t]*[-•*][ \t]*/gm, "* ") // every list line starts with "* "
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    return { ok: true, text: tidy.slice(0, MAX_REPLY_CHARS) };
   } catch (e) {
     console.error("[kk] gemini request failed:", e instanceof Error ? e.name : "unknown");
     return { ok: false, reason: "failed" };
