@@ -30,7 +30,7 @@ export const COPYRIGHT = { year: "2026", name: "Sivaadhithian" };
 export const LAST_UPDATED = "November 2026";
 
 export const HERO = {
-  greeting: "HI, I'M",
+  greeting: "HI, IM",
   firstName: "SIVA", // shown light
   lastName: "ADHITHIAN", // shown bold
   tagline: "CSE Student | Learning by Building | Curious Problem Solver",
