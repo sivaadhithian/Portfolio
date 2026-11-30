@@ -1,17 +1,3 @@
-/* =====================================================================================
-   YOUR CONTENT: type everything here. This is the only file you need to edit for text.
-   -------------------------------------------------------------------------------------
-   HOW TO EDIT
-   - Change the text between the quote marks "like this". Keep the quotes and commas.
-   - "" (empty quotes) means "not set yet". Empty links and images are hidden automatically.
-   - Lists use square brackets: ["one", "two", "three"].
-   - Save the file; the website updates (run `npm run dev` to preview).
-   - If you make a typo, the terminal shows an error naming the line. Fix it or send it to me.
-   - Icons: type one of the names in src/components/ui/Icon.tsx (e.g. "infinity", "server").
-   - Images: put files in the `public` folder, then type the path, e.g. "/projects/my-app/1.webp".
-   Nothing in this file may claim something that is not true. Do not invent anything.
-   ===================================================================================== */
-
 import type { IconName } from "@/components/ui/Icon";
 import type { ProjectCategory } from "@/types/portfolio";
 
