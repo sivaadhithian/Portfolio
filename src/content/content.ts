@@ -132,7 +132,7 @@ export interface ProjectContent {
 }
 
 export const PROJECTS: readonly ProjectContent[] = [
-  {
+  /*{
     slug: "billing-software",
     title: "Billing Software (BSV)",
     summary: "A desktop billing tool for selecting products, preparing bills and keeping shipping details organised.",
@@ -154,7 +154,7 @@ export const PROJECTS: readonly ProjectContent[] = [
     techStack: ["Electron", "JavaScript", "HTML", "CSS", "JSON"],
     screenshots: [],
     learned: "This project is helping me practise building desktop interfaces with Electron, organising application data in JSON, and separating different parts of a workflow.",
-  },
+  },*/
   {
     slug: "portfolio-website",
     title: "Portfolio Website",
