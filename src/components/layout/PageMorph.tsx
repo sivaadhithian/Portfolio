@@ -7,7 +7,7 @@ import { THEME_CHANGE_EVENT } from "@/lib/morph/events";
 import { sampleScene } from "@/lib/morph/sample";
 import { loadPortraitDots } from "@/lib/portrait/dots";
 
-const READY_TIMEOUT_MS = 3000; // if the next page is not ready by then, just show it
+const READY_TIMEOUT_MS = 8000; // if the next page is not ready by then, just show it
 const SAFETY_MS = 16000; // never leave the page hidden, whatever happens
 
 const sleep = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
