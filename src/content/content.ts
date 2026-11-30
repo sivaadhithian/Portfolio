@@ -163,7 +163,7 @@ export const PROJECTS: readonly ProjectContent[] = [
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     githubUrl: "",
     liveUrl: "",
-    coverImage: "",
+    coverImage: "/images/portfolio/portfolio-banner.png",
     domain: "Web Development",
     role: "Student Developer",
     timeline: "",
