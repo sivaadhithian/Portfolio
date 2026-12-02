@@ -26,7 +26,7 @@ export const HERO = {
 export const KK_SUGGESTIONS = [
   "What is he learning?",
   "Tell me about his projects",
-  "What is he working toward?",
+  "What are his skills?",
 ];
 
 export type SocialPlatform = "github" | "linkedin" | "email";
