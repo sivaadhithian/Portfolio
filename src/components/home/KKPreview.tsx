@@ -235,7 +235,7 @@ export default function KKPreview() {
             <ArrowUp className="size-[18px]" aria-hidden="true" />
           </button>
         </form>
-        <p className="mt-3 text-center text-[11px] tracking-wide text-muted/80">KK answers only from Siva&apos;s portfolio and can make mistakes.</p>
+        <p className="mt-3 text-center text-[11px] tracking-wide text-muted/80">KK answers only from Siva&apos;s portfolio.</p>
       </section>
     </MotionConfig>
   );
