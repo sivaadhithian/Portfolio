@@ -169,7 +169,7 @@ export const PROJECTS: readonly ProjectContent[] = [
   {
     slug: "easy-learning-platform",
     title: "Easy Learning Platform (ELP)",
-    summary: "A group UID project exploring interactive, gamified learning activities for children.",
+    summary: "A group UID project exploring interactive, learning activities for children.",
     category: "web",
     tags: ["HTML", "CSS", "JavaScript", "Firebase", "ElectronJS"],
     githubUrl: "https://github.com/sivaadhithian/Easy-Learning-Platform.git",
