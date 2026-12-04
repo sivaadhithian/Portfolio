@@ -47,7 +47,7 @@ A personal portfolio website built with **Next.js 16**, **React 19**, **TypeScri
 | Animation | Framer Motion, HTML canvas, View Transitions API |
 | Database | Supabase (PostgreSQL with Row Level Security) |
 | AI | Google Gemini API |
-| Email | Resend (optional) |
+| Email | Resend |
 | Hosting | Vercel, with source on GitHub |
 
 ## Project structure
