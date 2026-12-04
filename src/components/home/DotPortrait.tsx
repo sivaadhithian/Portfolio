@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { DOT_GAIN, DOT_RADIUS, dotScale, loadPortraitDots, type PortraitDots } from "@/lib/portrait/dots";
 
 /** The picture shown in the light theme. Use "/portrait.webp" for the black-and-white original instead. */
-const LIGHT_PORTRAIT = "/portrait-colour.webp";
+const LIGHT_PORTRAIT = "/portrait-light.webp";
 
 /** Share of dots that twinkle now and then (0 = a perfectly still portrait). */
 const TWINKLE_SHARE = 0.012;
