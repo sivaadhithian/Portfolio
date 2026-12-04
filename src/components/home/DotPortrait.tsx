@@ -5,6 +5,9 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { DOT_GAIN, DOT_RADIUS, dotScale, loadPortraitDots, type PortraitDots } from "@/lib/portrait/dots";
 
+/** The picture shown in the light theme. Use "/portrait.webp" for the black-and-white original instead. */
+const LIGHT_PORTRAIT = "/portrait-colour.webp";
+
 /** Share of dots that twinkle now and then (0 = a perfectly still portrait). */
 const TWINKLE_SHARE = 0.012;
 const TWINKLE_FPS = 30;
@@ -14,7 +17,7 @@ const TWINKLE_FPS = 30;
  * Layer 1 is drawn once (and again if the window is resized); layer 2 only animates a few
  * hundred dots so the portrait feels alive without costing much.
  *
- * Light theme: the dots are hidden and your portrait made of thousands of small flowers (public/portrait-flowers.webp, same framing as portrait.webp) is shown instead
+ * Light theme: the dots are hidden and your normal portrait (LIGHT_PORTRAIT below, same framing as portrait.webp) is shown instead
  * (see .portrait-photo and the LIGHT THEME block in globals.css).
  *
  * The box carries data-intro-portrait: the galaxy intro flies its particles to these same dots,
@@ -156,7 +159,7 @@ export default function DotPortrait({ className, style }: { className?: string; 
       <canvas ref={glowRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       {/* Only visible in the light theme; never downloaded in dark mode (lazy + display:none) */}
       <Image
-        src="/portrait-flowers.webp"
+        src={LIGHT_PORTRAIT}
         alt=""
         fill
         sizes="(min-width: 768px) 60vw, 430px"
