@@ -1,17 +1,3 @@
-/* =====================================================================================
-   YOUR CONTENT: type everything here. This is the only file you need to edit for text.
-   -------------------------------------------------------------------------------------
-   HOW TO EDIT
-   - Change the text between the quote marks "like this". Keep the quotes and commas.
-   - "" (empty quotes) means "not set yet". Empty links and images are hidden automatically.
-   - Lists use square brackets: ["one", "two", "three"].
-   - Save the file; the website updates (run `npm run dev` to preview).
-   - If you make a typo, the terminal shows an error naming the line. Fix it or send it to me.
-   - Icons: type one of the names in src/components/ui/Icon.tsx (e.g. "infinity", "server").
-   - Images: put files in the `public` folder, then type the path, e.g. "/projects/my-app/1.webp".
-   Nothing in this file may claim something that is not true. Do not invent anything.
-   ===================================================================================== */
-
 import type { IconName } from "@/components/ui/Icon";
 import type { ProjectCategory } from "@/types/portfolio";
 
@@ -27,10 +13,10 @@ export const RESUME_HREF = "";
 export const COPYRIGHT = { year: "2026", name: "Sivaadhithian" };
 
 /** Shown in the footer as "Last updated: <this text>". Type it by hand (e.g. "November 2026") whenever you update the site. "" = hidden. */
-export const LAST_UPDATED = "November 2026";
+export const LAST_UPDATED = "29 November 2026";
 
 export const HERO = {
-  greeting: "HI, I'M",
+  greeting: "HI, IM",
   firstName: "SIVA", // shown light
   lastName: "ADHITHIAN", // shown bold
   tagline: "CSE Student | Learning by Building | Curious Problem Solver",
@@ -40,7 +26,7 @@ export const HERO = {
 export const KK_SUGGESTIONS = [
   "What is he learning?",
   "Tell me about his projects",
-  "What is he working toward?",
+  "What are his skills?",
 ];
 
 export type SocialPlatform = "github" | "linkedin" | "email";
@@ -132,7 +118,7 @@ export interface ProjectContent {
 }
 
 export const PROJECTS: readonly ProjectContent[] = [
-  {
+  /*{
     slug: "billing-software",
     title: "Billing Software (BSV)",
     summary: "A desktop billing tool for selecting products, preparing bills and keeping shipping details organised.",
@@ -154,34 +140,36 @@ export const PROJECTS: readonly ProjectContent[] = [
     techStack: ["Electron", "JavaScript", "HTML", "CSS", "JSON"],
     screenshots: [],
     learned: "This project is helping me practise building desktop interfaces with Electron, organising application data in JSON, and separating different parts of a workflow.",
-  },
+  },*/
   {
     slug: "portfolio-website",
     title: "Portfolio Website",
-    summary: "A personal portfolio built with Next.js and TypeScript, with project pages and an AI assistant concept named KK.",
+    summary: "A personal portfolio built with Next.js and TypeScript, with project pages, a contact form and an AI assistant named KK.",
     category: "web",
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     githubUrl: "",
     liveUrl: "",
-    coverImage: "",
+    coverImage: "/images/portfolio/portfolio-banner.png",
     domain: "Web Development",
     role: "Student Developer",
-    timeline: "",
+    timeline: "3 months",
     teamSize: "Individual Project",
-    overview: "My personal portfolio website, where I can present my background, interests and projects. I'm building it while learning more about modern frontend development and connecting a data backend.",
+    overview: "My personal portfolio website, built over about three months to present my background, interests and projects. It is made with Next.js and TypeScript, with a dark and light theme, animated page transitions, a contact form that saves messages to a database, and KK, an assistant that answers questions about me. I built it while learning modern web development, from components and routing to databases, APIs and deployment.",
     features: [
-      { title: "Project Pages", description: "Present project summaries and details in one place." },
-      { title: "Responsive Interface", description: "Use a dark visual style and animated interface elements to shape the browsing experience." },
-      { title: "KK Assistant", description: "A portfolio assistant concept intended to answer questions about my background and projects." },
+      { title: "Project Pages", description: "Show each project with its summary, features, tech stack and screenshots." },
+      { title: "Dark and Light Themes", description: "Switch between a night-sky theme and a daytime theme, and the choice is remembered." },
+      { title: "Animated Interface", description: "A galaxy intro, a twinkling star background and page transitions drawn with the HTML canvas." },
+      { title: "Contact Form", description: "Messages are checked, protected against spam and saved in a Supabase database." },
+      { title: "KK Assistant", description: "A chat assistant that answers questions about me using Gemini and facts stored in the database." },
     ],
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Framer Motion", "Gemini API"],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Framer Motion", "Gemini API", "Vercel"],
     screenshots: [],
-    learned: "Working on this portfolio is helping me understand how pages and components fit together in Next.js, how TypeScript describes data, and how a backend and an AI API can be connected. The assistant still depends on its API configuration to work fully.",
+    learned: "Building this portfolio helped me understand how pages, components and routes fit together in Next.js, and how TypeScript describes data. I also learned how a database and an AI API can be connected safely through server-side code, how to protect a public contact form with validation and rate limiting, and how to deploy a site with GitHub and Vercel.",
   },
   {
     slug: "easy-learning-platform",
     title: "Easy Learning Platform (ELP)",
-    summary: "A group UID project exploring interactive, gamified learning activities for children.",
+    summary: "A group UID project exploring interactive, learning activities for children.",
     category: "web",
     tags: ["HTML", "CSS", "JavaScript", "Firebase", "ElectronJS"],
     githubUrl: "https://github.com/sivaadhithian/Easy-Learning-Platform.git",
@@ -199,7 +187,16 @@ export const PROJECTS: readonly ProjectContent[] = [
       { title: "Learning Streaks", description: "Use streaks to encourage learners to return regularly." },
     ],
     techStack: ["Firebase", "ElectronJS", "EmailJS", "HTML", "CSS", "JavaScript"],
-    screenshots: [{ src: "/images/elp/ELP1.png", alt: "Screenshot of the Easy Learning Platform" }],
+     screenshots: [
+        { src: "/images/elp/ELP1.png", alt: "Easy Learning Platform cover" },
+        { src: "/images/elp/elps1.png", alt: "ELP login screen" },
+        { src: "/images/elp/elps2.png", alt: "ELP create account screen" },
+        { src: "/images/elp/elps3.png", alt: "ELP forgot password screen" },
+        { src: "/images/elp/elps4.png", alt: "ELP home page with learning options" },
+        { src: "/images/elp/elps5.png", alt: "ELP challenges page showing topics" },
+        { src: "/images/elp/elps6.png", alt: "ELP progress page with streak and quiz scores" },
+        { src: "/images/elp/elps7.png", alt: "ELP admin panel for adding quiz questions" },
+      ],
     learned: "I gained practice working with Firebase and combining HTML, CSS and JavaScript into a group project. It also gave me experience thinking about how interface choices can make learning feel more engaging.",
   },
 ];

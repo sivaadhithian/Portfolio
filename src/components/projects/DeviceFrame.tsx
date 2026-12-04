@@ -9,7 +9,6 @@ export default function DeviceFrame({ src, alt }: { src: string; alt: string }) 
           <Image src={src} alt={alt} fill priority sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover" />
         </div>
       </div>
-      <div aria-hidden="true" className="mx-auto -mt-px h-3 w-[108%] -translate-x-[3.7%] rounded-b-2xl bg-gradient-to-b from-white/30 to-white/5" />
     </div>
   );
 }

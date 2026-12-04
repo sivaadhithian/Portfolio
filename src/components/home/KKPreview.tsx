@@ -166,9 +166,9 @@ export default function KKPreview() {
                     className={cn("flex items-end gap-2", m.role === "user" && "justify-end")}
                   >
                     {m.role === "kk" && <Avatar className="size-7 text-[10px]" />}
-                    <p
+                    <div
                       className={cn(
-                        "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed",
+                        "max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-relaxed",
                         m.role === "user"
                           ? "rounded-br-md bg-white font-normal text-black"
                           : "rounded-bl-md border border-white/10 bg-black/40 font-light text-foreground/90",
@@ -186,7 +186,7 @@ export default function KKPreview() {
                           .
                         </>
                       )}
-                    </p>
+                    </div>
                   </motion.div>
                 ))}
                 {typing && (
@@ -235,7 +235,7 @@ export default function KKPreview() {
             <ArrowUp className="size-[18px]" aria-hidden="true" />
           </button>
         </form>
-        <p className="mt-3 text-center text-[11px] tracking-wide text-muted/80">KK answers only from Siva&apos;s portfolio and can make mistakes.</p>
+        <p className="mt-3 text-center text-[11px] tracking-wide text-muted/80">KK answers only from Siva&apos;s portfolio.</p>
       </section>
     </MotionConfig>
   );
