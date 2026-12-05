@@ -312,9 +312,9 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
 /* (Contact page is built in Phase 7.) */
 
 export const CONTACT = {
-  intro: "I welcome the opportunity to connect with professionals, collaborators and fellow learners who share an interest in technology and building meaningful projects.",
-  emailNote: "For questions, project inquiries or collaboration opportunities, please feel free to get in touch.",
+  intro: "I'm open to questions, collaboration and new opportunities in software development and technology.",
+  emailNote: "For project inquiries or general questions, you can reach me by email or through the form.",
   locationTitle: "",
   locationNote: "",
-  formIntro: "Please fill out the form below and I will respond as soon as possible.",
+  formIntro: "Send me a message with a few details and I'll get back to you as soon as I can.",
 };
