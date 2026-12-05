@@ -13,13 +13,13 @@ export const RESUME_HREF = "";
 export const COPYRIGHT = { year: "2026", name: "Sivaadhithian" };
 
 /** Shown in the footer as "Last updated: <this text>". Type it by hand (e.g. "November 2026") whenever you update the site. "" = hidden. */
-export const LAST_UPDATED = "04 December 2026";
+export const LAST_UPDATED = "05 December 2026";
 
 export const HERO = {
-  greeting: "HI, IM",
+  greeting: "HI, I'M",
   firstName: "SIVA", // shown light
   lastName: "ADHITHIAN", // shown bold
-  tagline: "CSE Student | Learning by Building | Curious Problem Solver",
+  tagline: "CSE Student | Building Unique Things | Learning by Doing",
 };
 
 /** The three quick-question buttons in the KK chat card on the homepage. */
@@ -59,7 +59,7 @@ export interface Interest {
 const HIGHLIGHTS: readonly Highlight[] = [
   { title: "CSE Student", description: "Learning computer science through coursework and projects", icon: "graduation-cap" },
   { title: "Learning by Building", description: "Trying ideas out by making small, practical projects", icon: "code-xml" },
-  { title: "Curious Problem Solver", description: "Enjoys breaking problems down and exploring solutions", icon: "lightbulb" },
+  { title: "Loves Unique Things", description: "Enjoys building ideas in my own way and making things unique", icon: "lightbulb" },
   { title: "Always Exploring", description: "Interested in learning how new technologies work", icon: "graduation-cap" },
 ];
 
@@ -68,8 +68,8 @@ const INTERESTS: readonly Interest[] = [
   { label: "Web Development", icon: "globe" },
   { label: "Artificial Intelligence", icon: "brain" },
   { label: "DevOps", icon: "infinity" },
+  { label: "Cloud Computing", icon: "cloud" }, // NOTE: add "cloud" to IconName / Icon.tsx if it isn't there yet
   { label: "Problem Solving", icon: "puzzle" },
-  { label: "Robotics", icon: "bot" },
   { label: "Music", icon: "music" },
   { label: "Sports", icon: "ball" },
   { label: "Exploring Foods", icon: "utensils" },
@@ -77,7 +77,7 @@ const INTERESTS: readonly Interest[] = [
 
 export const ABOUT = {
   intro:
-    "I'm Siva Adhithian, a Computer Science Engineering student at Amrita University. I'm still learning and exploring different areas of software development, and I learn best by trying things out through projects. I'm currently interested in web development, AI, DevOps and robotics, and I'm focused on improving one step at a time.",
+    "I'm Siva Adhithian, a Computer Science Engineering student at Amrita University. I'm still learning and exploring different areas of software development, and I learn best by trying things out through projects. I like making things unique, so I enjoy building ideas in my own way. I'm currently interested in web development, AI, DevOps and cloud computing, and I'm focused on improving one step at a time.",
   highlights: HIGHLIGHTS,
   interests: INTERESTS,
 };
@@ -187,16 +187,16 @@ export const PROJECTS: readonly ProjectContent[] = [
       { title: "Learning Streaks", description: "Use streaks to encourage learners to return regularly." },
     ],
     techStack: ["Firebase", "ElectronJS", "EmailJS", "HTML", "CSS", "JavaScript"],
-     screenshots: [
-        { src: "/images/elp/ELP1.png", alt: "Easy Learning Platform cover" },
-        { src: "/images/elp/elps1.png", alt: "ELP login screen" },
-        { src: "/images/elp/elps2.png", alt: "ELP create account screen" },
-        { src: "/images/elp/elps3.png", alt: "ELP forgot password screen" },
-        { src: "/images/elp/elps4.png", alt: "ELP home page with learning options" },
-        { src: "/images/elp/elps5.png", alt: "ELP challenges page showing topics" },
-        { src: "/images/elp/elps6.png", alt: "ELP progress page with streak and quiz scores" },
-        { src: "/images/elp/elps7.png", alt: "ELP admin panel for adding quiz questions" },
-      ],
+    screenshots: [
+      { src: "/images/elp/ELP1.png", alt: "Easy Learning Platform cover" },
+      { src: "/images/elp/elps1.png", alt: "ELP login screen" },
+      { src: "/images/elp/elps2.png", alt: "ELP create account screen" },
+      { src: "/images/elp/elps3.png", alt: "ELP forgot password screen" },
+      { src: "/images/elp/elps4.png", alt: "ELP home page with learning options" },
+      { src: "/images/elp/elps5.png", alt: "ELP challenges page showing topics" },
+      { src: "/images/elp/elps6.png", alt: "ELP progress page with streak and quiz scores" },
+      { src: "/images/elp/elps7.png", alt: "ELP admin panel for adding quiz questions" },
+    ],
     learned: "I gained practice working with Firebase and combining HTML, CSS and JavaScript into a group project. It also gave me experience thinking about how interface choices can make learning feel more engaging.",
   },
 ];
@@ -241,6 +241,7 @@ export const SKILLS: readonly SkillGroup[] = [
     description: "Other concepts and domains I have experience with.",
     items: [
       "Data Structures & Algorithms",
+      "Object-Oriented Programming",
       "DataBase Management System",
       "Web Development",
       "Problem Solving",
@@ -311,9 +312,9 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
 /* (Contact page is built in Phase 7.) */
 
 export const CONTACT = {
-  intro: "I'm open to connecting with people who enjoy building, learning and sharing ideas.",
-  emailNote: "Feel free to reach out with a question, project idea or just to say hello.",
+  intro: "I welcome the opportunity to connect with professionals, collaborators and fellow learners who share an interest in technology and building meaningful projects.",
+  emailNote: "For questions, project inquiries or collaboration opportunities, please feel free to get in touch.",
   locationTitle: "",
   locationNote: "",
-  formIntro: "Have a question or an idea to share? I'd be happy to hear from you.",
+  formIntro: "Please fill out the form below and I will respond as soon as possible.",
 };
