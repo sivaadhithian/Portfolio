@@ -13,7 +13,7 @@ export const RESUME_HREF = "";
 export const COPYRIGHT = { year: "2026", name: "Sivaadhithian" };
 
 /** Shown in the footer as "Last updated: <this text>". Type it by hand (e.g. "November 2026") whenever you update the site. "" = hidden. */
-export const LAST_UPDATED = "05 December 2026";
+export const LAST_UPDATED = "13 December 2026";
 
 export const HERO = {
   greeting: "HI, I'M",
@@ -141,6 +141,33 @@ export const PROJECTS: readonly ProjectContent[] = [
     screenshots: [],
     learned: "This project is helping me practise building desktop interfaces with Electron, organising application data in JSON, and separating different parts of a workflow.",
   },*/
+  {
+    slug: "amrita-timetable",
+    title: "Amrita Timetable",
+    summary: "An Android app for Amrita students to see today's classes, manage their timetable and academic calendar, and share it with classmates.",
+    category: "other",
+    tags: ["Kotlin", "Jetpack Compose", "Room", "Android"],
+    githubUrl: "https://github.com/sivaadhithian/AmritaTimetable",
+    liveUrl: "",
+    coverImage: "",
+    domain: "Android Development",
+    role: "Student Developer",
+    timeline: "10 days",
+    teamSize: "Individual Project",
+    overview: "Amrita Timetable is an Android app built around the college day. It shows today's classes, lets students edit their weekly timetable and courses, and follows an academic calendar with holidays and days that run on another day's timetable. It also offers a home screen widget, class notifications and timetable sharing between students.",
+    features: [
+      { title: "Today View", description: "See the day's classes, and cancel or replace a class for that day only." },
+      { title: "Timetable Editor", description: "Add courses and arrange classes and multi-slot sessions across the week." },
+      { title: "Academic Calendar", description: "Handle holidays and working days that follow another day's timetable." },
+      { title: "Events and Reminders", description: "Add dated events and attach short reminders to courses." },
+      { title: "Notifications", description: "Show the current and next class on class days." },
+      { title: "Home Screen Widget", description: "Check today's timetable without opening the app." },
+      { title: "Timetable Sharing", description: "Share a timetable as a text code or QR code and import a classmate's." },
+    ],
+    techStack: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "Jetpack Glance", "ZXing", "Google Code Scanner", "JUnit"],
+    screenshots: [],
+    learned: "This project gave me practice building an Android app with Kotlin and Jetpack Compose, storing data with Room, keeping the schedule logic separate so it can be tested, and working with widgets, notifications and alarms.",
+  },
   {
     slug: "portfolio-website",
     title: "Portfolio Website",
