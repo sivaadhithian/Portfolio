@@ -200,7 +200,11 @@ export const PROJECTS: readonly ProjectContent[] = [
       { title: "KK Assistant", description: "A chat assistant that answers questions about me using Gemini and facts stored in the database." },
     ],
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Framer Motion", "Gemini API", "Vercel"],
-    screenshots: [],
+    screenshots: [
+      { src:"/images/portfolio/portfolio-banner.png", alt: "Amrita Timetable cover" },
+      { src:"/images/portfolio/supabase.png", alt: "Amrita Timetable cover" },
+      { src:"/images/portfolio/gemini.png", alt: "Amrita Timetable cover" }
+    ],
     learned: "Building this portfolio helped me understand how pages, components and routes fit together in Next.js, and how TypeScript describes data. I also learned how a database and an AI API can be connected safely through server-side code, how to protect a public contact form with validation and rate limiting, and how to deploy a site with GitHub and Vercel.",
   },
   {
