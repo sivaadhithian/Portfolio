@@ -152,7 +152,7 @@ export const PROJECTS: readonly ProjectContent[] = [
     coverImage: "",
     domain: "Android Development",
     role: "Student Developer",
-    timeline: "10 days",
+    timeline: "2 weeks",
     teamSize: "Individual Project",
     overview: "Amrita Timetable is an Android app built around the college day. It shows today's classes, lets students edit their weekly timetable and courses, and follows an academic calendar with holidays and days that run on another day's timetable. It also offers a home screen widget, class notifications and timetable sharing between students.",
     features: [
