@@ -27,7 +27,7 @@ export default function ExperiencePage() {
         </Reveal>
         <div className="mt-12">
           {items.length > 0 ? (
-            <Reveal delay={0.15} className="max-w-4xl">
+            <Reveal delay={0.15}>
               <ExperienceTimeline items={items} />
             </Reveal>
           ) : (
@@ -45,7 +45,7 @@ export default function ExperiencePage() {
         {achievements.length > 0 && (
           <Reveal delay={0.25} className="mt-16 max-w-4xl">
             <h2 className="text-metal w-fit text-3xl font-extralight tracking-tight bp-sm:text-4xl">{ACHIEVEMENTS_TITLE}</h2>
-            <div aria-hidden="true" className="mb-8 mt-4 h-px w-14 bg-white/50" />
+            <div aria-hidden="true" className="mb-8 mt-4 h-px w-14 bg-foreground/40" />
             <AchievementList items={achievements} />
           </Reveal>
         )}

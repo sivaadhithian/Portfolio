@@ -149,17 +149,10 @@ export const PROJECTS: readonly ProjectContent[] = [
     tags: ["Kotlin", "Jetpack Compose", "Room", "Android"],
     githubUrl: "https://github.com/sivaadhithian/AmritaTimetable",
     liveUrl: "",
-<<<<<<< HEAD
-    coverImage: "",
-    domain: "Android Development",
-    role: "Student Developer",
-    timeline: "2 weeks",
-=======
     coverImage: "/images/AT/coverimage1.png",
     domain: "Android Development",
     role: "Student Developer",
-    timeline: "10 days",
->>>>>>> 3c4beff (Addition of new project)
+    timeline: "1 month",
     teamSize: "Individual Project",
     overview: "Amrita Timetable is an Android app built around the college day. It shows today's classes, lets students edit their weekly timetable and courses, and follows an academic calendar with holidays and days that run on another day's timetable. It also offers a home screen widget, class notifications and timetable sharing between students.",
     features: [
@@ -172,11 +165,8 @@ export const PROJECTS: readonly ProjectContent[] = [
       { title: "Timetable Sharing", description: "Share a timetable as a text code or QR code and import a classmate's." },
     ],
     techStack: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "Jetpack Glance", "ZXing", "Google Code Scanner", "JUnit"],
-<<<<<<< HEAD
-    screenshots: [],
-=======
     screenshots: [
-      { src: "/images/AT/coverimage.png", alt: "Amrita Timetable cover" },
+      { src: "/images/AT/coverimage1.png", alt: "Amrita Timetable cover" },
       { src: "/images/AT/Homepage.png", alt: "Amrita Timetable home screen" },
       { src: "/images/AT/timetable.png", alt: "Amrita Timetable timetable screen" },
       { src: "/images/AT/calendar.png", alt: "Amrita Timetable academic calendar" },
@@ -186,7 +176,6 @@ export const PROJECTS: readonly ProjectContent[] = [
       { src: "/images/AT/widget2.png", alt: "Amrita Timetable home screen widget, view 2" },
       { src: "/images/AT/widget3.png", alt: "Amrita Timetable home screen widget, view 3" },
     ],
->>>>>>> 3c4beff (Addition of new project)
     learned: "This project gave me practice building an Android app with Kotlin and Jetpack Compose, storing data with Room, keeping the schedule logic separate so it can be tested, and working with widgets, notifications and alarms.",
   },
   {
@@ -211,7 +200,11 @@ export const PROJECTS: readonly ProjectContent[] = [
       { title: "KK Assistant", description: "A chat assistant that answers questions about me using Gemini and facts stored in the database." },
     ],
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Framer Motion", "Gemini API", "Vercel"],
-    screenshots: [],
+    screenshots: [
+      { src: "/images/portfolio/portfolio-banner.png", alt: "Portfolio website banner" },
+      { src: "/images/portfolio/supabase.png", alt: "Portfolio website database in Supabase" },
+      { src: "/images/portfolio/gemini.png", alt: "Portfolio website KK assistant using Gemini" },
+    ],
     learned: "Building this portfolio helped me understand how pages, components and routes fit together in Next.js, and how TypeScript describes data. I also learned how a database and an AI API can be connected safely through server-side code, how to protect a public contact form with validation and rate limiting, and how to deploy a site with GitHub and Vercel.",
   },
   {
@@ -313,10 +306,32 @@ export interface ExperienceContent {
   start: string; // "2025-06" (year-month)
   end: string; // "" = present
   responsibilities: string[];
+  /** Slideshow pictures shown beside the text, e.g. { src: "/images/experience/team.jpg", alt: "Our team" }. Leave out for no slideshow. */
+  images?: { src: string; alt: string }[];
 }
 
 export const EXPERIENCE: readonly ExperienceContent[] = [
   // Add internships, club roles, hackathons or other real experience here when you want to include them.
+  // SAMPLE FOR TESTING ONLY (not real). Delete this block before publishing.
+  /*{
+    role: "SAMPLE: Software Intern",
+    organization: "SAMPLE Company",
+    location: "Coimbatore, India",
+    start: "2026-06",
+    end: "",
+    responsibilities: [
+      "SAMPLE: Built and tested small features for a web application.",
+      "SAMPLE: Fixed bugs and wrote documentation for the team.",
+      "SAMPLE: Learned Git workflows by reviewing code with teammates.",
+    ],
+    // SAMPLE pictures borrowed from ELP. Replace with your own.
+    images: [
+      { src: "/images/elp/elps4.png", alt: "SAMPLE picture 1" },
+      { src: "/images/elp/elps5.png", alt: "SAMPLE picture 2" },
+      { src: "/images/elp/elps6.png", alt: "SAMPLE picture 3" },
+      { src: "/images/elp/elps7.png", alt: "SAMPLE picture 4" },
+    ],
+  },*/
 ];
 
 /* ------------------------------ 5b. ACHIEVEMENTS & CERTIFICATES -------------------- */
@@ -327,20 +342,46 @@ export const EXPERIENCE: readonly ExperienceContent[] = [
 
 export type AchievementKind = "hackathon" | "certificate" | "award" | "other";
 export interface Achievement {
+  /** Used in the page address: /achievements/<slug>. Lowercase letters, numbers and hyphens only. Must be unique. */
+  slug: string;
   title: string;
   issuer: string; // who gave it: organisation, platform, event
   date: string; // "2026-03"
-  link?: string; // "" or left out = no link
+  /** Short line shown on the card in the list. */
+  summary?: string;
+  /** Your explanation, shown on the detail page. One string per paragraph. */
+  description?: string[];
+  /** Badge, certificate or any pictures, shown as a slideshow on the detail page. { src: "/images/achievements/cert.png", alt: "Certificate" } */
+  images?: { src: string; alt: string }[];
+  link?: string; // credential / verify link. "" or left out = no link. Full https:// address, opens in a new tab.
   kind?: AchievementKind;
 }
 
 export const ACHIEVEMENTS_TITLE = "Achievements & Certificates";
 
 export const ACHIEVEMENTS: readonly Achievement[] = [
+  // SAMPLE ENTRIES FOR TESTING ONLY (not real). Delete this block before publishing.
+  /*{
+    slug: "sample-hackathon",
+    title: "SAMPLE: Hackathon Participant",
+    issuer: "SAMPLE Hackathon",
+    date: "2026-11",
+    summary: "SAMPLE: Built a working prototype with a team in 24 hours.",
+    description: [
+      "SAMPLE: This is where you explain what the event was, what your team built and what you learned.",
+      "SAMPLE: Each string in this list becomes its own paragraph on the detail page.",
+    ],
+    images: [
+      { src: "/images/portfolio/portfolio-banner.png", alt: "SAMPLE picture 1" },
+      { src: "/images/portfolio/supabase.png", alt: "SAMPLE picture 2" },
+    ],
+    kind: "hackathon",
+  },*/
   // PLACEHOLDER EXAMPLES (not real, so they are commented out and nothing false is ever shown).
   // To use one: copy it above this comment, remove the // marks, and replace EVERY value with your real details.
   //
   // {
+  //   slug: "example-hackathon",
   //   title: "EXAMPLE ONLY: Hackathon Participant",
   //   issuer: "EXAMPLE ONLY: Some Hackathon",
   //   date: "2026-01",
@@ -348,6 +389,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   //   kind: "hackathon",
   // },
   // {
+  //   slug: "example-certificate",
   //   title: "EXAMPLE ONLY: Course Completion Certificate",
   //   issuer: "EXAMPLE ONLY: Some Learning Platform",
   //   date: "2026-02",
@@ -365,8 +407,4 @@ export const CONTACT = {
   locationTitle: "",
   locationNote: "",
   formIntro: "Send me a message with a few details and I'll get back to you as soon as I can.",
-<<<<<<< HEAD
 };
-=======
-};
->>>>>>> 3c4beff (Addition of new project)

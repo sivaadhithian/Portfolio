@@ -63,5 +63,6 @@ export interface Experience {
   end_date: string | null;
   is_current: boolean;
   responsibilities: string[];
+  images: { url: string; alt: string }[];
   sort_order: number;
 }

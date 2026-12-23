@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import SkillGroup from "@/components/skills/SkillGroup";
+import SkillBrowser from "@/components/skills/SkillBrowser";
 import Container from "@/components/ui/Container";
 import EmptyState from "@/components/ui/EmptyState";
 import PageHeading from "@/components/ui/PageHeading";
@@ -22,12 +22,10 @@ export default function SkillsPage() {
           <p className="mt-6 max-w-2xl text-lg font-light leading-8 text-foreground/80">{SKILLS_PAGE.intro}</p>
         </Reveal>
         {groups.length > 0 ? (
-          <div className="mt-12 space-y-10">
-            {groups.map((g, i) => (
-              <Reveal key={g.id} delay={0.1 + i * 0.07}>
-                <SkillGroup group={g} />
-              </Reveal>
-            ))}
+          <div className="mt-10">
+            <Reveal delay={0.1}>
+              <SkillBrowser groups={groups} />
+            </Reveal>
           </div>
         ) : (
           <div className="mt-12">
