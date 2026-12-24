@@ -7,7 +7,7 @@ import type { ProjectCategory } from "@/types/portfolio";
 export const EMAIL = "sivaadhithian@gmail.com";
 
 /** Link to your resume PDF. Put the file in `public/` and type e.g. "/resume.pdf". "" = button disabled. */
-export const RESUME_HREF = "";
+export const RESUME_HREF = "/resume.pdf";
 
 /** Footer copyright line: "© <year> <name>". */
 export const COPYRIGHT = { year: "2026", name: "Sivaadhithian" };
@@ -396,6 +396,25 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   //   link: "https://example.com/certificate",
   //   kind: "certificate",
   // },
+    {
+    slug: "oracle-java-foundations",
+    title: "Oracle Java Foundations",
+    issuer: "Oracle",
+    date: "2026-04",
+    summary: "Successfully completed the Oracle Java Foundations course in 2026.",
+    description: [
+      "Completed Oracle Java Foundations, building a foundation in Java programming.",
+      "This certification strengthened my understanding of Java and object-oriented programming."
+    ],
+    images: [
+      {
+        src: "/images/achievements/oracle-java-foundations.png",
+        alt: "Oracle Java Foundations Certificate"
+      }
+    ],
+    link: "https://mylearn.oracle.com/ou/learning-path/java-explorer/79726",
+    kind: "certificate",
+  },
 ];
 
 /* ----------------------------------- 6. CONTACT ------------------------------------- */
