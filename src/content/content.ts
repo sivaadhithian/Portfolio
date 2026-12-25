@@ -13,7 +13,11 @@ export const RESUME_HREF = "/resume.pdf";
 export const COPYRIGHT = { year: "2026", name: "Sivaadhithian" };
 
 /** Shown in the footer as "Last updated: <this text>". Type it by hand (e.g. "November 2026") whenever you update the site. "" = hidden. */
+<<<<<<< HEAD
 export const LAST_UPDATED = "25 December 2026";
+=======
+export const LAST_UPDATED = "24 December 2026";
+>>>>>>> 80d5a0f62e75937c07968f3e76ecbefde762cd4d
 
 export const HERO = {
   greeting: "HI, I'M",
