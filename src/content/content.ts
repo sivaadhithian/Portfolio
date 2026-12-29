@@ -19,7 +19,7 @@ export const HERO = {
   greeting: "HI, I'M",
   firstName: "SIVA", // shown light
   lastName: "ADHITHIAN", // shown bold
-  tagline: "CSE Student | Building Unique Things | Learning by Doing",
+  tagline: "Computer Science Undergraduate | Aspiring DevOps & Cloud Engineer",
 };
 
 /** The three quick-question buttons in the KK chat card on the homepage. */
