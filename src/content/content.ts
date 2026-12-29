@@ -13,7 +13,7 @@ export const RESUME_HREF = "/resume.pdf";
 export const COPYRIGHT = { year: "2026", name: "Sivaadhithian" };
 
 /** Shown in the footer as "Last updated: <this text>". Type it by hand (e.g. "November 2026") whenever you update the site. "" = hidden. */
-export const LAST_UPDATED = "25 December 2026";
+export const LAST_UPDATED = "26 December 2026";
 
 export const HERO = {
   greeting: "HI, I'M",
@@ -57,10 +57,10 @@ export interface Interest {
 
 /** The four cards on the right. Add or remove lines freely (4 looks best). */
 const HIGHLIGHTS: readonly Highlight[] = [
-  { title: "CSE Student", description: "Learning computer science through coursework and projects", icon: "graduation-cap" },
-  { title: "Learning by Building", description: "Trying ideas out by making small, practical projects", icon: "code-xml" },
-  { title: "Loves Unique Things", description: "Enjoys building ideas in my own way and making things unique", icon: "lightbulb" },
-  { title: "Always Exploring", description: "Interested in learning how new technologies work", icon: "graduation-cap" },
+  { title: "Computer Science Undergraduate", description: "Building a foundation in computer science through coursework, problem-solving and practical projects.", icon: "graduation-cap" },
+  { title: "Project-Driven Learner", description: "Turning ideas into working applications and learning from the process of building them.", icon: "code-xml" },
+  { title: "Web & Application Development", description: "Exploring modern web technologies and developing useful applications for real needs.", icon: "lightbulb" },
+  { title: "DevOps & Cloud Enthusiast", description: "Developing Linux and systems fundamentals while exploring automation, DevOps and cloud engineering.", icon: "cloud" },
 ];
 
 /** The chips under "My Interests". */
@@ -68,7 +68,7 @@ const INTERESTS: readonly Interest[] = [
   { label: "Web Development", icon: "globe" },
   { label: "Artificial Intelligence", icon: "brain" },
   { label: "DevOps", icon: "infinity" },
-  { label: "Cloud Computing", icon: "cloud" }, // NOTE: add "cloud" to IconName / Icon.tsx if it isn't there yet
+  { label: "Cloud Computing", icon: "cloud" },
   { label: "Problem Solving", icon: "puzzle" },
   { label: "Music", icon: "music" },
   { label: "Sports", icon: "ball" },
@@ -77,7 +77,7 @@ const INTERESTS: readonly Interest[] = [
 
 export const ABOUT = {
   intro:
-    "I'm Siva Adhithian, a Computer Science Engineering student at Amrita University. I'm still learning and exploring different areas of software development, and I learn best by trying things out through projects. I like making things unique, so I enjoy building ideas in my own way. I'm currently interested in web development, AI, DevOps and cloud computing, and I'm focused on improving one step at a time.",
+    "I'm Siva Adhithian, a Computer Science and Engineering undergraduate at Amrita University, Coimbatore. I enjoy turning ideas into practical software projects and learning how the systems behind them work. I've built projects across Android and web development, and I'm currently strengthening my foundations in Linux, programming and systems while working towards DevOps and Cloud Engineering. I value learning by building, experimenting and improving step by step.",
   highlights: HIGHLIGHTS,
   interests: INTERESTS,
 };
@@ -118,33 +118,10 @@ export interface ProjectContent {
 }
 
 export const PROJECTS: readonly ProjectContent[] = [
-  /*{
-    slug: "billing-software",
-    title: "Billing Software (BSV)",
-    summary: "A desktop billing tool for selecting products, preparing bills and keeping shipping details organised.",
-    category: "desktop",
-    tags: ["Electron", "JavaScript", "HTML", "JSON"],
-    githubUrl: "https://github.com/sivaadhithian/SVBS.git",
-    liveUrl: "",
-    coverImage: "",
-    domain: "Desktop Application",
-    role: "Student Developer",
-    timeline: "",
-    teamSize: "",
-    overview: "A desktop application project built to practise creating a simple billing workflow. The interface is planned around a product list and a bill view, with shipping details stored separately.",
-    features: [
-      { title: "Product Selection", description: "Use plus and minus controls to adjust product quantities for a bill." },
-      { title: "Bill View", description: "Review selected products and quantities in a dedicated bill area." },
-      { title: "Shipping Details", description: "Keep customer and shipping information separate from the product bill data." },
-    ],
-    techStack: ["Electron", "JavaScript", "HTML", "CSS", "JSON"],
-    screenshots: [],
-    learned: "This project is helping me practise building desktop interfaces with Electron, organising application data in JSON, and separating different parts of a workflow.",
-  },*/
   {
     slug: "amrita-timetable",
     title: "Amrita Timetable",
-    summary: "An Android app for Amrita students to see today's classes, manage their timetable and academic calendar, and share it with classmates.",
+    summary: "An Android app for managing weekly classes, checking daily schedules, keeping track of academic dates and sharing timetables with classmates.",
     category: "other",
     tags: ["Kotlin", "Jetpack Compose", "Room", "Android"],
     githubUrl: "https://github.com/sivaadhithian/AmritaTimetable",
@@ -154,15 +131,16 @@ export const PROJECTS: readonly ProjectContent[] = [
     role: "Student Developer",
     timeline: "1 month",
     teamSize: "Individual Project",
-    overview: "Amrita Timetable is an Android app built around the college day. It shows today's classes, lets students edit their weekly timetable and courses, and follows an academic calendar with holidays and days that run on another day's timetable. It also offers a home screen widget, class notifications and timetable sharing between students.",
+    overview: "Amrita Timetable is an Android app designed to help students manage their college schedule. Students can add courses and arrange weekly classes, including sessions that take more than one slot. The daily view shows the selected date's timetable and allows one-day changes, while the academic calendar supports holidays and days that follow another weekday's timetable. The app also includes events, course reminders, home-screen widgets, class notifications and timetable sharing through a code or QR code. It includes an assisted timetable setup flow where a timetable photo or PDF can be processed with an external AI assistant and the returned timetable can be previewed before saving.",
     features: [
-      { title: "Today View", description: "See the day's classes, and cancel or replace a class for that day only." },
-      { title: "Timetable Editor", description: "Add courses and arrange classes and multi-slot sessions across the week." },
-      { title: "Academic Calendar", description: "Handle holidays and working days that follow another day's timetable." },
-      { title: "Events and Reminders", description: "Add dated events and attach short reminders to courses." },
-      { title: "Notifications", description: "Show the current and next class on class days." },
-      { title: "Home Screen Widget", description: "Check today's timetable without opening the app." },
-      { title: "Timetable Sharing", description: "Share a timetable as a text code or QR code and import a classmate's." },
+      { title: "Timetable Editor", description: "Add courses and arrange weekly classes, including labs, mentoring hours, electives and sessions that use multiple slots." },
+      { title: "Daily Timetable", description: "Browse dates and view the schedule for each day. Cancel a class, replace its course or add a class for one date without changing the regular weekly timetable." },
+      { title: "Academic Calendar", description: "Manage holidays and special working days that follow another weekday's timetable. Import calendar data using a share code." },
+      { title: "AI-Assisted Setup", description: "Use the in-app instructions to send a timetable photo or PDF to an external AI assistant, then paste its reply and preview the timetable before saving." },
+      { title: "Events and Reminders", description: "Add personal events and short reminders for courses. Receive a notification for your own events." },
+      { title: "Class Notifications", description: "Get a class notification on class days showing the current and next class, a countdown and the venue, with display options in Settings." },
+      { title: "Home-Screen Widgets", description: "View timetable, calendar and events information from an Android home-screen widget." },
+      { title: "Timetable Sharing", description: "Share classes, course names and rooms as a code or QR code, then scan or enter a code to import another timetable. Calendar information can be shared separately, and personal reminders are not shared." },
     ],
     techStack: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "Jetpack Glance", "ZXing", "Google Code Scanner", "JUnit"],
     screenshots: [
@@ -172,26 +150,26 @@ export const PROJECTS: readonly ProjectContent[] = [
       { src: "/images/AT/calendar.png", alt: "Amrita Timetable academic calendar" },
       { src: "/images/AT/events.png", alt: "Amrita Timetable events screen" },
       { src: "/images/AT/settings.png", alt: "Amrita Timetable settings screen" },
-      { src: "/images/AT/widget1.png", alt: "Amrita Timetable home screen widget, view 1" },
-      { src: "/images/AT/widget2.png", alt: "Amrita Timetable home screen widget, view 2" },
-      { src: "/images/AT/widget3.png", alt: "Amrita Timetable home screen widget, view 3" },
+      { src: "/images/AT/widget1.png", alt: "Amrita Timetable home-screen widget, view 1" },
+      { src: "/images/AT/widget2.png", alt: "Amrita Timetable home-screen widget, view 2" },
+      { src: "/images/AT/widget3.png", alt: "Amrita Timetable home-screen widget, view 3" },
     ],
-    learned: "This project gave me practice building an Android app with Kotlin and Jetpack Compose, storing data with Room, keeping the schedule logic separate so it can be tested, and working with widgets, notifications and alarms.",
+    learned: "Building this app gave me practical experience with Kotlin and Jetpack Compose, local data storage using Room, Android notifications and home-screen widgets. I also worked on timetable and calendar logic, QR-code sharing, importing data, and keeping date-specific timetable changes separate from the regular weekly schedule.",
   },
   {
     slug: "portfolio-website",
     title: "Portfolio Website",
-    summary: "A personal portfolio built with Next.js and TypeScript, with project pages, a contact form and an AI assistant named KK.",
+    summary: "A personal portfolio built with Next.js and TypeScript to present my background and projects, featuring a database-backed contact form and an AI assistant named KK.",
     category: "web",
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     githubUrl: "",
-    liveUrl: "",
+    liveUrl: "https://sivaadhithian.vercel.app/",
     coverImage: "/images/portfolio/portfolio-banner.png",
     domain: "Web Development",
     role: "Student Developer",
     timeline: "3 months",
     teamSize: "Individual Project",
-    overview: "My personal portfolio website, built over about three months to present my background, interests and projects. It is made with Next.js and TypeScript, with a dark and light theme, animated page transitions, a contact form that saves messages to a database, and KK, an assistant that answers questions about me. I built it while learning modern web development, from components and routing to databases, APIs and deployment.",
+    overview: "My personal portfolio website, built with Next.js and TypeScript to present my background, interests and projects. It includes dark and light themes, animated page transitions, a contact form that stores messages in Supabase, and KK, an AI assistant that answers questions about my work using information stored in the database. Building it gave me practical experience with modern web development, application routing, server-side APIs, database integration and deployment.",
     features: [
       { title: "Project Pages", description: "Show each project with its summary, features, tech stack and screenshots." },
       { title: "Dark and Light Themes", description: "Switch between a night-sky theme and a daytime theme, and the choice is remembered." },
@@ -210,7 +188,7 @@ export const PROJECTS: readonly ProjectContent[] = [
   {
     slug: "easy-learning-platform",
     title: "Easy Learning Platform (ELP)",
-    summary: "A group UID project exploring interactive, learning activities for children.",
+    summary: "A group user-interface design project for children, bringing learning activities, daily quizzes and progress-based motivation together in an interactive application.",
     category: "web",
     tags: ["HTML", "CSS", "JavaScript", "Firebase", "ElectronJS"],
     githubUrl: "https://github.com/sivaadhithian/Easy-Learning-Platform.git",
@@ -220,7 +198,7 @@ export const PROJECTS: readonly ProjectContent[] = [
     role: "Student Developer",
     timeline: "1 month",
     teamSize: "Group Project",
-    overview: "A user-interface design project focused on making learning more interactive for children. The project includes learning activities, daily quizzes and a streak-style motivation feature.",
+    overview: "Easy Learning Platform is a group user-interface design project focused on making learning more interactive for children. It brings together learning activities, daily quizzes and a streak-style motivation feature in an accessible application interface.",
     features: [
       { title: "Authentication", description: "Provide a sign-in flow for users." },
       { title: "Learning Activities", description: "Organise learning content in an interactive interface." },
@@ -247,7 +225,7 @@ export const PROJECTS: readonly ProjectContent[] = [
 
 export const SKILLS_PAGE = {
   intro:
-    "A collection of technologies, tools, and concepts I've learned and worked with.",
+    "Technologies, tools and computer science foundations I've studied and applied while building projects. This list reflects my current learning and practical experience.",
 };
 
 export interface SkillGroup {
@@ -259,32 +237,36 @@ export interface SkillGroup {
 export const SKILLS: readonly SkillGroup[] = [
   {
     name: "Programming Languages",
-    description: "Languages I use to solve problems and build applications.",
+    description: "Languages I've studied and used to solve problems and build applications.",
     items: ["Python", "Java", "C", "C++", "JavaScript", "TypeScript"],
   },
   {
-    name: "Frameworks & Libraries",
-    description: "Frameworks and libraries I use to build modern applications.",
-    items: ["Next.js", "React", "Tailwind CSS", "Electron"],
+    name: "Web Development",
+    description: "Frameworks and technologies used to build responsive web applications.",
+    items: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"],
   },
   {
-    name: "Databases",
-    description: "Databases I use for data storage and management.",
+    name: "Application Development",
+    description: "Tools and frameworks used in desktop and Android application projects.",
+    items: ["Kotlin", "Jetpack Compose", "Electron"],
+  },
+  {
+    name: "Databases & Backend",
+    description: "Platforms and databases I've worked with for application data and backend features.",
     items: ["MySQL", "Firebase", "Supabase"],
   },
   {
-    name: "Tools & Platforms",
-    description: "Tools I use for development, deployment and more.",
-    items: ["Git", "GitHub", "VS Code", "Vercel", "Linux"],
+    name: "Systems & Development Tools",
+    description: "Development tools and systems foundations used in my learning and project workflow.",
+    items: ["Linux", "Bash", "Networking Fundamentals", "Git", "GitHub", "VS Code", "Vercel"],
   },
   {
-    name: "Other Skills",
-    description: "Other concepts and domains I have experience with.",
+    name: "Computer Science Foundations",
+    description: "Core concepts I practise through coursework and programming exercises.",
     items: [
       "Data Structures & Algorithms",
       "Object-Oriented Programming",
-      "DataBase Management System",
-      "Web Development",
+      "Database Management Systems",
       "Problem Solving",
     ],
   },
@@ -294,9 +276,9 @@ export const SKILLS: readonly SkillGroup[] = [
 /* Leave the list empty if you have none yet: the page then shows the friendly note below. */
 
 export const EXPERIENCE_PAGE = {
-  intro: "I'm still building experience through coursework, personal projects and learning by doing.",
-  emptyTitle: "My experience is still growing",
-  emptyText: "I haven't added formal roles or internships yet. For now, feel free to explore the projects I've been learning through.",
+  intro: "I'm building practical experience through independent projects, collaborative work and continuous technical learning.",
+  emptyTitle: "My professional experience is growing",
+  emptyText: "I haven't listed a formal internship or professional role here yet. In the meantime, explore my projects to see the applications I've built and the technologies I've worked with.",
 };
 
 export interface ExperienceContent {
@@ -312,26 +294,6 @@ export interface ExperienceContent {
 
 export const EXPERIENCE: readonly ExperienceContent[] = [
   // Add internships, club roles, hackathons or other real experience here when you want to include them.
-  // SAMPLE FOR TESTING ONLY (not real). Delete this block before publishing.
-  /*{
-    role: "SAMPLE: Software Intern",
-    organization: "SAMPLE Company",
-    location: "Coimbatore, India",
-    start: "2026-06",
-    end: "",
-    responsibilities: [
-      "SAMPLE: Built and tested small features for a web application.",
-      "SAMPLE: Fixed bugs and wrote documentation for the team.",
-      "SAMPLE: Learned Git workflows by reviewing code with teammates.",
-    ],
-    // SAMPLE pictures borrowed from ELP. Replace with your own.
-    images: [
-      { src: "/images/elp/elps4.png", alt: "SAMPLE picture 1" },
-      { src: "/images/elp/elps5.png", alt: "SAMPLE picture 2" },
-      { src: "/images/elp/elps6.png", alt: "SAMPLE picture 3" },
-      { src: "/images/elp/elps7.png", alt: "SAMPLE picture 4" },
-    ],
-  },*/
 ];
 
 /* ------------------------------ 5b. ACHIEVEMENTS & CERTIFICATES -------------------- */
@@ -360,51 +322,15 @@ export interface Achievement {
 export const ACHIEVEMENTS_TITLE = "Achievements & Certificates";
 
 export const ACHIEVEMENTS: readonly Achievement[] = [
-  // SAMPLE ENTRIES FOR TESTING ONLY (not real). Delete this block before publishing.
-  /*{
-    slug: "sample-hackathon",
-    title: "SAMPLE: Hackathon Participant",
-    issuer: "SAMPLE Hackathon",
-    date: "2026-11",
-    summary: "SAMPLE: Built a working prototype with a team in 24 hours.",
-    description: [
-      "SAMPLE: This is where you explain what the event was, what your team built and what you learned.",
-      "SAMPLE: Each string in this list becomes its own paragraph on the detail page.",
-    ],
-    images: [
-      { src: "/images/portfolio/portfolio-banner.png", alt: "SAMPLE picture 1" },
-      { src: "/images/portfolio/supabase.png", alt: "SAMPLE picture 2" },
-    ],
-    kind: "hackathon",
-  },*/
-  // PLACEHOLDER EXAMPLES (not real, so they are commented out and nothing false is ever shown).
-  // To use one: copy it above this comment, remove the // marks, and replace EVERY value with your real details.
-  //
-  // {
-  //   slug: "example-hackathon",
-  //   title: "EXAMPLE ONLY: Hackathon Participant",
-  //   issuer: "EXAMPLE ONLY: Some Hackathon",
-  //   date: "2026-01",
-  //   link: "",
-  //   kind: "hackathon",
-  // },
-  // {
-  //   slug: "example-certificate",
-  //   title: "EXAMPLE ONLY: Course Completion Certificate",
-  //   issuer: "EXAMPLE ONLY: Some Learning Platform",
-  //   date: "2026-02",
-  //   link: "https://example.com/certificate",
-  //   kind: "certificate",
-  // },
     {
     slug: "oracle-java-foundations",
     title: "Oracle Java Foundations",
     issuer: "Oracle",
     date: "2026-04",
-    summary: "Successfully completed the Oracle Java Foundations course in 2026.",
+    summary: "Completed Oracle Java Foundations and strengthened my foundation in Java programming.",
     description: [
-      "Completed Oracle Java Foundations, building a foundation in Java programming.",
-      "This certification strengthened my understanding of Java and object-oriented programming."
+      "Completed the Oracle Java Foundations learning path, developing a foundation in Java programming.",
+      "The coursework strengthened my understanding of Java fundamentals and object-oriented programming."
     ],
     images: [
       {
@@ -421,9 +347,9 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
 /* (Contact page is built in Phase 7.) */
 
 export const CONTACT = {
-  intro: "I'm open to questions, collaboration and new opportunities in software development and technology.",
-  emailNote: "For project inquiries or general questions, you can reach me by email or through the form.",
+  intro: "Have a project idea, a question or an opportunity to discuss? I'd be glad to connect.",
+  emailNote: "For project discussions, collaboration or general enquiries, reach me by email or use the contact form.",
   locationTitle: "",
   locationNote: "",
-  formIntro: "Send me a message with a few details and I'll get back to you as soon as I can.",
+  formIntro: "Share a few details about your message and I'll get back to you as soon as I can.",
 };

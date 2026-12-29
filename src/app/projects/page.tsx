@@ -24,8 +24,7 @@ export default function ProjectsPage() {
           <Reveal>
             <PageHeading eyebrow="Projects" bold="My" rest="Projects" />
             <p className="mt-6 max-w-2xl text-lg font-light leading-8 text-foreground/80">
-              A collection of projects I&apos;ve worked on, ranging from web applications to AI tools. Each project
-              reflects my passion for building real-world solutions and exploring new technologies.
+              A collection of projects I&apos;ve worked on.
             </p>
           </Reveal>
           <Reveal delay={0.15}>
